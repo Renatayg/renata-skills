@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PathSwitch — Windows ↔ Mac 路径一键转换</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-subtle: #f9fafb;
+      --border: #e5e7eb;
+      --border-strong: #d1d5db;
+      --text: #111827;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.05);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      --font-mono: "SF Mono", SFMono-Regular, ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1115;
+        --surface: #171a21;
+        --surface-subtle: #1e222b;
+        --border: #2a2f3a;
+        --border-strong: #3b4252;
+        --text: #f3f4f6;
+        --text-secondary: #d1d5db;
+        --text-muted: #9ca3af;
+        --accent: #3b82f6;
+        --accent-hover: #60a5fa;
+        --accent-soft: rgba(59, 130, 246, 0.14);
+        --success: #10b981;
+        --success-soft: rgba(16, 185, 129, 0.14);
+        --warning: #f59e0b;
+        --warning-soft: rgba(245, 158, 11, 0.14);
+        --danger: #ef4444;
+        --danger-soft: rgba(239, 68, 68, 0.14);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 28px 20px 60px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -1px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand h1 {
+      font-size: 19px;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .badge-local {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--success);
+      background: var(--success-soft);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    .badge-local::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-subtle);
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--bg);
+      padding: 3px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .segmented button.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .options-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-label input[type="checkbox"] {
+      accent-color: var(--accent);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .select-inline {
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    /* Main Split */
+    .converter-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    @media (max-width: 768px) {
+      .converter-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pane {
+      display: flex;
+      flex-direction: column;
+      min-height: 280px;
+    }
+
+    .pane:first-child {
+      border-right: 1px solid var(--border);
+    }
+
+    @media (max-width: 768px) {
+      .pane:first-child {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+    }
+
+    .pane-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      gap: 8px;
+    }
+
+    .pane-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .detect-pill {
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .pane-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-subtle);
+      border-color: var(--text-muted);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-success {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    .btn-ghost {
+      border-color: transparent;
+      background: transparent;
+      color: var(--text-muted);
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg);
+      color: var(--text);
+      border-color: transparent;
+    }
+
+    .btn-danger-text {
+      color: var(--danger);
+      border-color: transparent;
+      background: transparent;
+    }
+
+    .btn-danger-text:hover {
+      background: var(--danger-soft);
+      border-color: transparent;
+    }
+
+    textarea#inputPath {
+      flex: 1;
+      width: 100%;
+      border: none;
+      outline: none;
+      resize: none;
+      padding: 16px;
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      line-height: 1.65;
+      background: transparent;
+      color: var(--text);
+    }
+
+    textarea#inputPath::placeholder {
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+    }
+
+    .output-area {
+      flex: 1;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow-y: auto;
+      max-height: 360px;
+    }
+
+    .output-empty {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      color: var(--text-muted);
+      font-size: 13.5px;
+      text-align: center;
+      padding: 24px;
+    }
+
+    .result-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      transition: border-color 0.15s ease;
+    }
+
+    .result-row:hover {
+      border-color: var(--border-strong);
+    }
+
+    .result-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .result-path {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      word-break: break-all;
+      color: var(--text);
+      user-select: all;
+    }
+
+    .result-meta {
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .tag {
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .tag-map {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .tag-fallback {
+      background: var(--warning-soft);
+      color: var(--warning);
+    }
+
+    .tag-dir {
+      background: var(--bg);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    /* Section Headers (Mappings & History) */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header h2 {
+      font-size: 14.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-header p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .section-body {
+      padding: 16px 18px;
+    }
+
+    /* Mapping Form & Table */
+    .mapping-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr 0.7fr auto;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .mapping-form {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .input-text {
+      width: 100%;
+      padding: 8px 10px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+    }
+
+    .input-text.sans {
+      font-family: var(--font-sans);
+    }
+
+    .input-text:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .mapping-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mapping-item {
+      display: grid;
+      grid-template-columns: auto 1fr auto 1fr auto auto;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .mapping-item.disabled {
+      opacity: 0.55;
+    }
+
+    @media (max-width: 720px) {
+      .mapping-item {
+        grid-template-columns: auto 1fr auto;
+        gap: 6px;
+      }
+      .mapping-arrow {
+        display: none;
+      }
+    }
+
+    .mono-chip {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 5px;
+      word-break: break-all;
+    }
+
+    .mapping-arrow {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .mapping-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* History */
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+
+    .history-paths {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .history-src {
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+      font-size: 11.5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .history-dst {
+      font-family: var(--font-mono);
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #111827;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 100;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .toast {
+        background: #f3f4f6;
+        color: #111827;
+      }
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">\⇄/</div>
+        <div>
+          <h1>PathSwitch</h1>
+          <p>Windows ↔ Mac 本地与共享路径一键互转</p>
+        </div>
+      </div>
+      <span id="modeBadge" class="badge-local">Local-First · 纯本地离线运行</span>
+    </header>
+
+    <!-- Main Converter Card -->
+    <section class="card">
+      <div class="toolbar">
+        <div class="segmented" role="tablist" aria-label="转换方向">
+          <button type="button" class="active" data-mode="auto">自动识别</button>
+          <button type="button" data-mode="toMac">转为 Mac (/)</button>
+          <button type="button" data-mode="toWin">转为 Windows (\)</button>
+        </div>
+
+        <div class="options-group">
+          <label class="toggle-label" title="当 Windows UNC 路径（\\server\share）未命中自定义映射时，转成 Mac 的默认格式">
+            <span>UNC 转 Mac：</span>
+            <select id="uncMode" class="select-inline">
+              <option value="smb">smb://server/share</option>
+              <option value="volumes">/Volumes/share</option>
+            </select>
+          </label>
+
+          <label class="toggle-label" title="自动去除首尾双引号、还原 Mac 终端空格转义(\ )、解码 %20 与 file://">
+            <input type="checkbox" id="optClean" checked />
+            <span>清理引号/转义</span>
+          </label>
+
+          <label class="toggle-label" title="在输出结果首尾加上双引号，方便粘贴到含空格的终端命令">
+            <input type="checkbox" id="optQuote" />
+            <span>输出加引号</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="converter-grid">
+        <!-- Input Pane -->
+        <div class="pane">
+          <div class="pane-header">
+            <div class="pane-title">
+              <span>输入路径</span>
+              <span id="lineCount" style="font-weight: 400; color: var(--text-muted);"></span>
+            </div>
+            <div class="pane-actions">
+              <button type="button" class="btn btn-ghost" id="btnSample">填入示例</button>
+              <button type="button" class="btn" id="btnPaste">粘贴</button>
+              <button type="button" class="btn btn-ghost" id="btnClear">清空</button>
+            </div>
+          </div>
+          <textarea
+            id="inputPath"
+            spellcheck="false"
+            placeholder="粘贴 Windows 或 Mac 路径（支持多行批量转换）&#10;&#10;例如：&#10;&quot;\\192.168.1.10\Design\2026 方案\首页.fig&quot;&#10;Z:\Marketing\Brand\logo.png&#10;/Volumes/Share/Docs/brief.pdf&#10;smb://192.168.1.10/Design/report.docx"
+          ></textarea>
+        </div>
+
+        <!-- Output Pane -->
+        <div class="pane">
+          <div class="pane-header">
+            <div class="pane-title">
+              <span>转换结果</span>
+              <span id="detectBadge" class="detect-pill" style="display: none;"></span>
+            </div>
+            <div class="pane-actions">
+              <button type="button" class="btn btn-primary" id="btnCopyAll" disabled>一键复制全部</button>
+            </div>
+          </div>
+          <div id="outputArea" class="output-area">
+            <div class="output-empty">在左侧输入或粘贴路径，右侧将实时生成可复制的目标格式</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Custom Prefix Mapping Card -->
+    <section class="card">
+      <div class="section-header">
+        <div>
+          <h2>自定义路径前缀映射表</h2>
+          <p>按最长前缀优先匹配，适合公司 NAS、映射盘符（如 Z:\ ↔ /Volumes/Share）或云盘同步目录。保存在本地浏览器。</p>
+        </div>
+        <div class="pane-actions">
+          <button type="button" class="btn btn-ghost" id="btnExport">导出 JSON</button>
+          <button type="button" class="btn btn-ghost" id="btnImport">导入 JSON</button>
+          <input type="file" id="importFile" accept=".json" style="display: none;" />
+        </div>
+      </div>
+      <div class="section-body">
+        <form id="mappingForm" class="mapping-form">
+          <input type="text" id="mapWin" class="input-text" placeholder="Windows 前缀，如 Z:\ 或 \\192.168.1.10\Share" required />
+          <input type="text" id="mapMac" class="input-text" placeholder="Mac 前缀，如 /Volumes/Share" required />
+          <input type="text" id="mapNote" class="input-text sans" placeholder="备注（可选，如 设计部NAS）" />
+          <button type="submit" class="btn btn-primary">添加规则</button>
+        </form>
+        <div id="mappingList" class="mapping-list"></div>
+      </div>
+    </section>
+
+    <!-- History Card -->
+    <section class="card">
+      <div class="section-header">
+        <div>
+          <h2>最近复制记录</h2>
+          <p>点击复制时自动记录最近 10 条，仅存于本地。</p>
+        </div>
+        <button type="button" class="btn btn-ghost" id="btnClearHistory">清空记录</button>
+      </div>
+      <div class="section-body">
+        <div id="historyList" class="history-list"></div>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast">已复制</div>
+
+  <script>
+    (function () {
+      const STORAGE_KEYS = {
+        MAPPINGS: "pathswitch_mappings_v1",
+        SETTINGS: "pathswitch_settings_v1",
+        HISTORY: "pathswitch_history_v1"
+      };
+
+      const DEFAULT_MAPPINGS = [
+        { id: "ex-1", win: "Z:\\", mac: "/Volumes/Share", note: "示例：映射盘符", enabled: false },
+        { id: "ex-2", win: "\\\\192.168.1.10\\Design", mac: "/Volumes/Design", note: "示例：共享目录", enabled: false }
+      ];
+
+      // State
+      let state = {
+        mode: "auto", // auto | toMac | toWin
+        uncMode: "smb", // smb | volumes
+        cleanInput: true,
+        quoteOutput: false,
+        mappings: [],
+        history: [],
+        results: [],
+        canOpenLocal: false,
+        hostOS: "mac"
+      };
+
+      const elModeBadge = document.getElementById("modeBadge");
+
+      async function checkLocalServer() {
+        if (location.protocol !== "http:" && location.protocol !== "https:") return;
+        try {
+          const res = await fetch("/api/health", { cache: "no-store" });
+          if (res.ok) {
+            const data = await res.json();
+            state.canOpenLocal = true;
+            state.hostOS = data.os || "mac";
+            if (elModeBadge) {
+              elModeBadge.textContent = "桌面 App 模式 · 支持直接打开本地路径";
+            }
+            updateConversion();
+          }
+        } catch (_) {}
+      }
+
+      async function openLocalPath(pathToOpen) {
+        if (!pathToOpen) return;
+        // Strip outer quotes if quoteOutput is enabled
+        let clean = pathToOpen.trim();
+        if ((clean.startsWith('"') && clean.endsWith('"')) || (clean.startsWith("'") && clean.endsWith("'"))) {
+          clean = clean.slice(1, -1);
+        }
+        try {
+          const res = await fetch("/api/open", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ path: clean })
+          });
+          const data = await res.json();
+          if (res.ok && data.ok) {
+            showToast(data.message || "已在本地打开");
+          } else {
+            showToast(data.error || "打开失败，请检查路径是否存在");
+          }
+        } catch (e) {
+          showToast("无法连接本地服务，请通过桌面 PathSwitch.app 打开");
+        }
+      }
+
+      // DOM Elements
+      const elInput = document.getElementById("inputPath");
+      const elOutput = document.getElementById("outputArea");
+      const elDetectBadge = document.getElementById("detectBadge");
+      const elLineCount = document.getElementById("lineCount");
+      const elBtnCopyAll = document.getElementById("btnCopyAll");
+      const elBtnPaste = document.getElementById("btnPaste");
+      const elBtnClear = document.getElementById("btnClear");
+      const elBtnSample = document.getElementById("btnSample");
+      const elUncMode = document.getElementById("uncMode");
+      const elOptClean = document.getElementById("optClean");
+      const elOptQuote = document.getElementById("optQuote");
+      const elMappingForm = document.getElementById("mappingForm");
+      const elMapWin = document.getElementById("mapWin");
+      const elMapMac = document.getElementById("mapMac");
+      const elMapNote = document.getElementById("mapNote");
+      const elMappingList = document.getElementById("mappingList");
+      const elHistoryList = document.getElementById("historyList");
+      const elBtnClearHistory = document.getElementById("btnClearHistory");
+      const elBtnExport = document.getElementById("btnExport");
+      const elBtnImport = document.getElementById("btnImport");
+      const elImportFile = document.getElementById("importFile");
+      const elToast = document.getElementById("toast");
+
+      let toastTimer = null;
+      function showToast(msg) {
+        elToast.textContent = msg;
+        elToast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => elToast.classList.remove("show"), 1800);
+      }
+
+      // Persistence
+      function loadState() {
+        try {
+          const savedSettings = JSON.parse(localStorage.getItem(STORAGE_KEYS.SETTINGS) || "null");
+          if (savedSettings) {
+            state.mode = savedSettings.mode || "auto";
+            state.uncMode = savedSettings.uncMode || "smb";
+            state.cleanInput = savedSettings.cleanInput !== false;
+            state.quoteOutput = !!savedSettings.quoteOutput;
+          }
+          const savedMappings = JSON.parse(localStorage.getItem(STORAGE_KEYS.MAPPINGS) || "null");
+          state.mappings = Array.isArray(savedMappings) ? savedMappings : DEFAULT_MAPPINGS;
+
+          const savedHistory = JSON.parse(localStorage.getItem(STORAGE_KEYS.HISTORY) || "null");
+          state.history = Array.isArray(savedHistory) ? savedHistory : [];
+        } catch (e) {
+          state.mappings = DEFAULT_MAPPINGS;
+          state.history = [];
+        }
+
+        // Sync UI controls
+        document.querySelectorAll(".segmented button").forEach(btn => {
+          btn.classList.toggle("active", btn.dataset.mode === state.mode);
+        });
+        elUncMode.value = state.uncMode;
+        elOptClean.checked = state.cleanInput;
+        elOptQuote.checked = state.quoteOutput;
+      }
+
+      function saveSettings() {
+        localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify({
+          mode: state.mode,
+          uncMode: state.uncMode,
+          cleanInput: state.cleanInput,
+          quoteOutput: state.quoteOutput
+        }));
+      }
+
+      function saveMappings() {
+        localStorage.setItem(STORAGE_KEYS.MAPPINGS, JSON.stringify(state.mappings));
+      }
+
+      function saveHistory() {
+        localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(state.history.slice(0, 10)));
+      }
+
+      function addHistory(src, dst) {
+        if (!dst) return;
+        state.history = state.history.filter(item => item.dst !== dst);
+        state.history.unshift({ src, dst, time: Date.now() });
+        state.history = state.history.slice(0, 10);
+        saveHistory();
+        renderHistory();
+      }
+
+      // Path Cleaning & Detection
+      function cleanRawPath(raw) {
+        let s = raw.trim();
+        if (!state.cleanInput) return s;
+
+        // Strip matching outer quotes
+        if ((s.startsWith('"') && s.endsWith('"')) || (s.startsWith("'") && s.endsWith("'"))) {
+          s = s.slice(1, -1).trim();
+        }
+
+        // Handle file:// URLs
+        if (/^file:\/\//i.test(s)) {
+          s = s.replace(/^file:\/\//i, "");
+          // Windows file:///C:/... -> C:/...
+          if (/^\/[a-zA-Z]:/.test(s)) {
+            s = s.slice(1);
+          }
+          try { s = decodeURIComponent(s); } catch (_) {}
+        }
+
+        // Decode URI encoding for smb:// or %20
+        if (/^(smb|afp):\/\//i.test(s) || /%[0-9A-Fa-f]{2}/.test(s)) {
+          try { s = decodeURIComponent(s); } catch (_) {}
+        }
+
+        // Unescape macOS/Unix shell escaped characters (e.g. "\ ", "\(", "\)", "\&")
+        // Only if it looks like a Unix/Mac path (starts with / or ~ or contains / and no Windows drive/UNC)
+        const looksUnix = s.startsWith("/") || s.startsWith("~/") || (s.includes("/") && !/^[a-zA-Z]:/.test(s) && !s.startsWith("\\\\"));
+        if (looksUnix) {
+          s = s.replace(/\\([ ()&'"[\]!$,;])/g, "$1");
+        }
+
+        return s;
+      }
+
+      function detectSourceOS(path) {
+        if (/^\\\\/.test(path)) return "win";
+        if (/^[a-zA-Z]:([\\/]|$)/.test(path)) return "win";
+        if (/^(smb|afp):\/\//i.test(path)) return "mac";
+        if (path.startsWith("/") || path.startsWith("~/")) return "mac";
+
+        const backslashes = (path.match(/\\/g) || []).length;
+        const slashes = (path.match(/\//g) || []).length;
+        if (backslashes > slashes) return "win";
+        if (slashes > backslashes) return "mac";
+        return "win"; // fallback
+      }
+
+      function stripTrailingSlash(p) {
+        if (p === "/" || /^[a-zA-Z]:\\$/.test(p)) return p;
+        return p.replace(/[\\/]+$/, "");
+      }
+
+      function normalizeForMatch(p, isWin) {
+        let s = p.trim();
+        s = isWin ? s.replace(/\//g, "\\") : s.replace(/\\/g, "/");
+        if (s.length > 1 && !/^[a-zA-Z]:\\$/.test(s)) {
+          s = s.replace(/[\\/]+$/, "");
+        }
+        return isWin ? s.toLowerCase() : s;
+      }
+
+      function convertSinglePath(rawLine) {
+        const cleaned = cleanRawPath(rawLine);
+        if (!cleaned) return null;
+
+        const detected = detectSourceOS(cleaned);
+        let target = state.mode === "auto" ? (detected === "win" ? "mac" : "win") : (state.mode === "toMac" ? "mac" : "win");
+
+        const activeMappings = state.mappings.filter(m => m.enabled && m.win.trim() && m.mac.trim());
+        let output = "";
+        let matchedRule = null;
+        let fallbackNote = "";
+
+        if (target === "mac") {
+          // Windows -> Mac
+          const normInput = cleaned.replace(/\//g, "\\");
+          const lowerInput = normInput.toLowerCase();
+
+          // Sort by Windows prefix length descending
+          const sorted = [...activeMappings].sort((a, b) => b.win.length - a.win.length);
+          for (const rule of sorted) {
+            const winPrefixNorm = normalizeForMatch(rule.win, true);
+            const isDriveRoot = /^[a-zA-Z]:\\$/.test(winPrefixNorm);
+            const matchExact = lowerInput === winPrefixNorm || (isDriveRoot && lowerInput === winPrefixNorm.slice(0, 2));
+            const matchPrefix = isDriveRoot
+              ? lowerInput.startsWith(winPrefixNorm)
+              : lowerInput.startsWith(winPrefixNorm + "\\");
+
+            if (matchExact || matchPrefix) {
+              matchedRule = rule;
+              const rest = matchExact ? "" : normInput.slice(winPrefixNorm.length).replace(/^\\+/, "");
+              const macBase = stripTrailingSlash(rule.mac.trim().replace(/\\/g, "/"));
+              output = rest ? (macBase === "/" ? "/" : macBase + "/") + rest.replace(/\\/g, "/") : macBase;
+              break;
+            }
+          }
+
+          if (!matchedRule) {
+            if (/^\\\\/.test(normInput)) {
+              // UNC path: \\server\share\rest
+              const parts = normInput.replace(/^\\\\+/, "").split("\\").filter(Boolean);
+              if (parts.length >= 2) {
+                const [server, share, ...rest] = parts;
+                if (state.uncMode === "volumes") {
+                  output = "/Volumes/" + [share, ...rest].join("/");
+                } else {
+                  output = "smb://" + [server, share, ...rest].join("/");
+                }
+              } else if (parts.length === 1) {
+                output = state.uncMode === "volumes" ? "/Volumes/" + parts[0] : "smb://" + parts[0];
+              }
+            } else if (/^[a-zA-Z]:/.test(normInput)) {
+              const drive = normInput[0].toUpperCase();
+              const rest = normInput.slice(2).replace(/^\\+/, "").replace(/\\/g, "/");
+              if (drive === "C" && /^Users(\/|$)/i.test(rest)) {
+                output = "/" + rest;
+              } else {
+                output = `/Volumes/${drive}` + (rest ? "/" + rest : "");
+                fallbackNote = `未配置 ${drive}:\\ 映射，已回退为 /Volumes/${drive}`;
+              }
+            } else {
+              // Already Mac or relative
+              output = cleaned.replace(/\\/g, "/");
+            }
+          }
+        } else {
+          // Mac -> Windows
+          const normInput = cleaned.replace(/\\/g, "/");
+
+          // Sort by Mac prefix length descending
+          const sorted = [...activeMappings].sort((a, b) => b.mac.length - a.mac.length);
+          for (const rule of sorted) {
+            const macPrefixNorm = normalizeForMatch(rule.mac, false);
+            const matchExact = normInput === macPrefixNorm;
+            const matchPrefix = macPrefixNorm === "/"
+              ? normInput.startsWith("/")
+              : normInput.startsWith(macPrefixNorm + "/");
+
+            if (matchExact || matchPrefix) {
+              matchedRule = rule;
+              const rest = matchExact ? "" : normInput.slice(macPrefixNorm.length).replace(/^\/+/, "");
+              const winBase = stripTrailingSlash(rule.win.trim().replace(/\//g, "\\"));
+              const joiner = winBase.endsWith("\\") ? "" : "\\";
+              output = rest ? winBase + joiner + rest.replace(/\//g, "\\") : winBase;
+              break;
+            }
+          }
+
+          if (!matchedRule) {
+            if (/^(smb|afp):\/\//i.test(normInput)) {
+              const stripped = normInput.replace(/^(smb|afp):\/\//i, "").replace(/\/+/g, "\\");
+              output = "\\\\" + stripped.replace(/^\\+/, "");
+            } else if (/^\/Volumes\/([a-zA-Z])(\/|$)/.test(normInput)) {
+              // /Volumes/D/foo -> D:\foo
+              const drive = normInput.match(/^\/Volumes\/([a-zA-Z])/)[1].toUpperCase();
+              const rest = normInput.replace(/^\/Volumes\/[a-zA-Z]\/?/, "").replace(/\//g, "\\");
+              output = `${drive}:\\${rest}`;
+            } else if (/^\/Volumes\/([^/]+)(\/.*)?$/.test(normInput)) {
+              const m = normInput.match(/^\/Volumes\/([^/]+)(\/.*)?$/);
+              const share = m[1];
+              const rest = (m[2] || "").replace(/\//g, "\\");
+              output = `\\\\${share}${rest}`;
+              fallbackNote = "未配置该 /Volumes 映射，已转为 UNC 共享路径";
+            } else if (/^\/Users(\/|$)/.test(normInput)) {
+              output = "C:" + normInput.replace(/\//g, "\\");
+            } else {
+              output = normInput.replace(/\//g, "\\");
+            }
+          }
+        }
+
+        if (state.quoteOutput && output) {
+          output = `"${output}"`;
+        }
+
+        return {
+          src: rawLine.trim(),
+          dst: output,
+          macPath: target === "mac" ? output : cleaned,
+          winPath: target === "win" ? output : cleaned,
+          direction: target === "mac" ? "Win → Mac" : "Mac → Win",
+          matchedRule,
+          fallbackNote
+        };
+      }
+
+      // Render Conversion Output
+      function updateConversion() {
+        const raw = elInput.value;
+        const lines = raw.split(/\r?\n/).filter(l => l.trim() !== "");
+
+        elLineCount.textContent = lines.length > 0 ? `(${lines.length} 条)` : "";
+
+        if (lines.length === 0) {
+          state.results = [];
+          elDetectBadge.style.display = "none";
+          elBtnCopyAll.disabled = true;
+          elOutput.innerHTML = `<div class="output-empty">在左侧输入或粘贴路径，右侧将实时生成可复制的目标格式</div>`;
+          return;
+        }
+
+        state.results = lines.map(convertSinglePath).filter(Boolean);
+        elBtnCopyAll.disabled = state.results.length === 0;
+
+        // Update direction badge
+        const dirs = new Set(state.results.map(r => r.direction));
+        elDetectBadge.style.display = "inline-block";
+        elDetectBadge.textContent = dirs.size === 1 ? [...dirs][0] : "混合方向";
+
+        elOutput.innerHTML = "";
+        state.results.forEach((res, idx) => {
+          const row = document.createElement("div");
+          row.className = "result-row";
+
+          const content = document.createElement("div");
+          content.className = "result-content";
+
+          const pathEl = document.createElement("div");
+          pathEl.className = "result-path";
+          pathEl.textContent = res.dst;
+
+          const meta = document.createElement("div");
+          meta.className = "result-meta";
+
+          const dirTag = document.createElement("span");
+          dirTag.className = "tag tag-dir";
+          dirTag.textContent = res.direction;
+          meta.appendChild(dirTag);
+
+          if (res.matchedRule) {
+            const mapTag = document.createElement("span");
+            mapTag.className = "tag tag-map";
+            mapTag.textContent = `命中映射${res.matchedRule.note ? "：" + res.matchedRule.note : ""}`;
+            meta.appendChild(mapTag);
+          } else if (res.fallbackNote) {
+            const fbTag = document.createElement("span");
+            fbTag.className = "tag tag-fallback";
+            fbTag.textContent = res.fallbackNote;
+            meta.appendChild(fbTag);
+          }
+
+          content.appendChild(pathEl);
+          content.appendChild(meta);
+
+          const copyBtn = document.createElement("button");
+          copyBtn.type = "button";
+          copyBtn.className = "btn";
+          copyBtn.textContent = "复制";
+          copyBtn.addEventListener("click", () => {
+            copyText(res.dst);
+            addHistory(res.src, res.dst);
+            copyBtn.textContent = "已复制";
+            copyBtn.classList.add("btn-success");
+            setTimeout(() => {
+              copyBtn.textContent = "复制";
+              copyBtn.classList.remove("btn-success");
+            }, 1200);
+          });
+
+          const actionsWrap = document.createElement("div");
+          actionsWrap.style.display = "flex";
+          actionsWrap.style.gap = "6px";
+          actionsWrap.style.flexShrink = "0";
+
+          if (state.canOpenLocal) {
+            const openBtn = document.createElement("button");
+            openBtn.type = "button";
+            openBtn.className = "btn btn-primary";
+            openBtn.textContent = "打开";
+            openBtn.title = "在本地访达/默认应用中直接打开此路径";
+            openBtn.addEventListener("click", () => {
+              const targetPath = state.hostOS === "win" ? res.winPath : res.macPath;
+              openLocalPath(targetPath);
+            });
+            actionsWrap.appendChild(openBtn);
+          }
+
+          actionsWrap.appendChild(copyBtn);
+          row.appendChild(content);
+          row.appendChild(actionsWrap);
+          elOutput.appendChild(row);
+        });
+      }
+
+      // Render Mappings
+      function renderMappings() {
+        elMappingList.innerHTML = "";
+        if (state.mappings.length === 0) {
+          elMappingList.innerHTML = `<div style="font-size: 13px; color: var(--text-muted); padding: 6px 0;">暂无自定义映射规则，可在上方添加。</div>`;
+          return;
+        }
+
+        state.mappings.forEach(rule => {
+          const item = document.createElement("div");
+          item.className = "mapping-item" + (rule.enabled ? "" : " disabled");
+
+          const chk = document.createElement("input");
+          chk.type = "checkbox";
+          chk.checked = rule.enabled;
+          chk.title = "启用/停用此规则";
+          chk.addEventListener("change", () => {
+            rule.enabled = chk.checked;
+            saveMappings();
+            renderMappings();
+            updateConversion();
+          });
+
+          const winChip = document.createElement("span");
+          winChip.className = "mono-chip";
+          winChip.textContent = rule.win;
+
+          const arrow = document.createElement("span");
+          arrow.className = "mapping-arrow";
+          arrow.textContent = "⇄";
+
+          const macChip = document.createElement("span");
+          macChip.className = "mono-chip";
+          macChip.textContent = rule.mac;
+
+          const note = document.createElement("span");
+          note.className = "mapping-note";
+          note.textContent = rule.note || "";
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn btn-danger-text";
+          delBtn.textContent = "删除";
+          delBtn.addEventListener("click", () => {
+            state.mappings = state.mappings.filter(m => m.id !== rule.id);
+            saveMappings();
+            renderMappings();
+            updateConversion();
+          });
+
+          item.append(chk, winChip, arrow, macChip, note, delBtn);
+          elMappingList.appendChild(item);
+        });
+      }
+
+      // Render History
+      function renderHistory() {
+        elHistoryList.innerHTML = "";
+        if (state.history.length === 0) {
+          elHistoryList.innerHTML = `<div style="font-size: 13px; color: var(--text-muted); padding: 4px 0;">暂无复制记录。</div>`;
+          return;
+        }
+
+        state.history.forEach(item => {
+          const row = document.createElement("div");
+          row.className = "history-item";
+
+          const paths = document.createElement("div");
+          paths.className = "history-paths";
+
+          const src = document.createElement("div");
+          src.className = "history-src";
+          src.textContent = item.src;
+
+          const dst = document.createElement("div");
+          dst.className = "history-dst";
+          dst.textContent = item.dst;
+
+          paths.append(src, dst);
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn";
+          btn.textContent = "复制";
+          btn.addEventListener("click", () => copyText(item.dst));
+
+          row.append(paths, btn);
+          elHistoryList.appendChild(row);
+        });
+      }
+
+      // Clipboard helper
+      async function copyText(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast("已复制到剪贴板");
+        } catch (e) {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast("已复制到剪贴板");
+        }
+      }
+
+      // Event Listeners
+      document.querySelectorAll(".segmented button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.mode = btn.dataset.mode;
+          document.querySelectorAll(".segmented button").forEach(b => b.classList.toggle("active", b === btn));
+          saveSettings();
+          updateConversion();
+        });
+      });
+
+      elUncMode.addEventListener("change", () => {
+        state.uncMode = elUncMode.value;
+        saveSettings();
+        updateConversion();
+      });
+
+      elOptClean.addEventListener("change", () => {
+        state.cleanInput = elOptClean.checked;
+        saveSettings();
+        updateConversion();
+      });
+
+      elOptQuote.addEventListener("change", () => {
+        state.quoteOutput = elOptQuote.checked;
+        saveSettings();
+        updateConversion();
+      });
+
+      elInput.addEventListener("input", updateConversion);
+
+      elBtnCopyAll.addEventListener("click", () => {
+        if (state.results.length === 0) return;
+        const allText = state.results.map(r => r.dst).join("\n");
+        copyText(allText);
+        if (state.results.length === 1) {
+          addHistory(state.results[0].src, state.results[0].dst);
+        } else {
+          addHistory(`[批量 ${state.results.length} 条] ${state.results[0].src}...`, allText);
+        }
+      });
+
+      elBtnPaste.addEventListener("click", async () => {
+        try {
+          const text = await navigator.clipboard.readText();
+          if (text) {
+            elInput.value = text;
+            updateConversion();
+            showToast("已从剪贴板粘贴");
+          }
+        } catch (e) {
+          elInput.focus();
+          showToast("浏览器限制自动读取，请直接 Cmd/Ctrl+V 粘贴");
+        }
+      });
+
+      elBtnClear.addEventListener("click", () => {
+        elInput.value = "";
+        updateConversion();
+        elInput.focus();
+      });
+
+      elBtnSample.addEventListener("click", () => {
+        elInput.value = [
+          '"\\\\192.168.1.10\\Design\\2026 方案\\首页.fig"',
+          "C:\\Users\\renata\\Documents\\report.pdf",
+          "smb://192.168.1.10/Design/Brand%20Guidelines/logo.svg",
+          "/Users/renata/Desktop/My\\ Folder/notes.md"
+        ].join("\n");
+        updateConversion();
+      });
+
+      elMappingForm.addEventListener("submit", e => {
+        e.preventDefault();
+        const win = elMapWin.value.trim();
+        const mac = elMapMac.value.trim();
+        const note = elMapNote.value.trim();
+        if (!win || !mac) return;
+
+        state.mappings.unshift({
+          id: "m-" + Date.now(),
+          win,
+          mac,
+          note,
+          enabled: true
+        });
+        saveMappings();
+        renderMappings();
+        updateConversion();
+
+        elMapWin.value = "";
+        elMapMac.value = "";
+        elMapNote.value = "";
+        showToast("已添加映射规则");
+      });
+
+      elBtnClearHistory.addEventListener("click", () => {
+        state.history = [];
+        saveHistory();
+        renderHistory();
+        showToast("已清空复制记录");
+      });
+
+      elBtnExport.addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(state.mappings, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "pathswitch-mappings.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("已导出映射配置");
+      });
+
+      elBtnImport.addEventListener("click", () => elImportFile.click());
+      elImportFile.addEventListener("change", e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            if (!Array.isArray(parsed)) throw new Error("Invalid format");
+            state.mappings = parsed.filter(m => m && m.win && m.mac).map((m, i) => ({
+              id: m.id || "imp-" + Date.now() + "-" + i,
+              win: String(m.win),
+              mac: String(m.mac),
+              note: m.note ? String(m.note) : "",
+              enabled: m.enabled !== false
+            }));
+            saveMappings();
+            renderMappings();
+            updateConversion();
+            showToast(`已导入 ${state.mappings.length} 条映射规则`);
+          } catch (err) {
+            showToast("导入失败：JSON 格式不正确");
+          }
+        };
+        reader.readAsText(file);
+        elImportFile.value = "";
+      });
+
+      // Init
+      loadState();
+      renderMappings();
+      renderHistory();
+      updateConversion();
+      checkLocalServer();
+    })();
+  </script>
+</body>
+</html>
