@@ -1,6 +1,4 @@
-# Renata's Skills & Tools
-
-Renata 专属的 Local-First 实用工具与 Agent Skills 开源仓库。
+# Mac与 win local path 格式一键转换&打开
 
 ## 目录结构 / Structure
 
