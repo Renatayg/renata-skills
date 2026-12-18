@@ -226,12 +226,33 @@ class PathSwitchHandler(http.server.SimpleHTTPRequestHandler):
                 return
 
             expanded = os.path.expanduser(target)
+            fallback = None
             if not os.path.exists(expanded):
-                self._send_json(404, {"ok": False, "error": "路径不存在，请检查路径或确认共享盘已挂载"})
-                return
+                # The converted path may point to a slightly different folder name
+                # (e.g. renamed event folder). Open the nearest existing parent so
+                # the user still lands in the right place instead of a dead error.
+                cur = os.path.dirname(expanded.rstrip("/")) or "/"
+                while cur and cur != "/" and not os.path.isdir(cur):
+                    parent = os.path.dirname(cur)
+                    if parent == cur:
+                        break
+                    cur = parent
+                if cur and cur != "/" and os.path.isdir(cur):
+                    fallback = cur
+                else:
+                    self._send_json(404, {"ok": False, "error": "路径不存在，请检查路径或确认共享盘已挂载"})
+                    return
+            to_open = fallback if fallback else expanded
             try:
-                subprocess.Popen(["open", expanded])
-                self._send_json(200, {"ok": True, "message": "已在本地打开"})
+                subprocess.Popen(["open", to_open])
+                if fallback:
+                    self._send_json(200, {
+                        "ok": True,
+                        "fallback": fallback,
+                        "message": f"目标路径不存在，已打开最近的上级目录：{fallback}",
+                    })
+                else:
+                    self._send_json(200, {"ok": True, "message": "已在本地打开"})
             except Exception as e:
                 self._send_json(500, {"ok": False, "error": f"打开失败：{e}"})
             return

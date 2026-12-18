@@ -1146,7 +1146,7 @@
           toastHistCleared: "已清空复制记录",
           toastExported: "已导出映射配置",
           toastImportErr: "导入失败：JSON 格式不正确",
-          toastNeedApp: "请通过桌面 PathSwitch.app 打开以使用文档转换",
+          toastNeedApp: "本地服务未启动，请双击桌面 PathSwitch.app 后重试",
           toastConvertDone: "转换完成",
           charsUnit: "字符",
           linesUnit: "条"
@@ -1213,7 +1213,7 @@
           toastHistCleared: "History cleared",
           toastExported: "Mappings exported",
           toastImportErr: "Import failed: invalid JSON",
-          toastNeedApp: "Open via desktop PathSwitch.app to convert documents",
+          toastNeedApp: "Local helper not running. Reopen desktop PathSwitch.app and try again.",
           toastConvertDone: "Conversion complete",
           charsUnit: "chars",
           linesUnit: "items"
@@ -1360,8 +1360,21 @@
               }
             } catch (_) {}
             updateConversion();
+          } else {
+            throw new Error("health not ok");
           }
-        } catch (_) {}
+        } catch (_) {
+          // The helper server can die after the page loaded (app closed, reboot,
+          // crash). Keep the badge and feature flags in sync instead of showing
+          // a misleading "Desktop App" state.
+          if (state.canOpenLocal) {
+            state.canOpenLocal = false;
+            state.hasAnydoc = false;
+            state.autoMounts = [];
+            elModeBadge.textContent = t("badgeOffline");
+            updateConversion();
+          }
+        }
       }
 
       async function openLocalPath(pathToOpen) {
@@ -2072,6 +2085,7 @@
       loadState();
       applyI18n();
       checkLocalServer();
+      setInterval(checkLocalServer, 15000);
     })();
   </script>
 </body>

@@ -15,8 +15,10 @@ description: Local-first Windows ↔ macOS path converter and document-to-Markdo
 ## 包含文件
 - `index.html`：单文件前端界面（Apple Design 风格、中英切换）
 - `server.py`：跨平台轻量本地服务（仅监听 `127.0.0.1:18421`，提供 `/api/open`、`/api/mounts`、`/api/convert`、`/api/save-md`）
-- `start-mac.command` / `start-win.bat`：双端一键启动脚本
-- `build-mac-app.sh`：一键生成 macOS 桌面独立 `PathSwitch.app`
+- `start-mac.command` / `start-win.bat`：双端一键启动脚本（macOS 端自动安装 LaunchAgent，服务登录自启 + 崩溃重启）
+- `build-mac-app.sh`：一键生成 macOS 桌面独立 `PathSwitch.app`（内嵌同款自愈启动脚本）
+- `com.local.pathswitch.server.plist.template`：LaunchAgent 模板，由启动/打包脚本渲染本机路径，避免写死绝对路径
+- `changes.md`：版本变更记录（v2.1 修复「本地服务掉线导致提示打不开」）
 
 ## 使用方式
 - **仅路径转换与复制**：直接打开 `index.html`。
