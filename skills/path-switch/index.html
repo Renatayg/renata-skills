@@ -3,88 +3,134 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PathSwitch — Windows ↔ Mac 路径一键转换</title>
+  <title>Path Switch — Path Converter &amp; Doc to Markdown</title>
   <style>
     :root {
-      --bg: #f6f7f9;
-      --surface: #ffffff;
-      --surface-subtle: #f9fafb;
-      --border: #e5e7eb;
-      --border-strong: #d1d5db;
-      --text: #111827;
-      --text-secondary: #4b5563;
-      --text-muted: #6b7280;
-      --accent: #2563eb;
-      --accent-hover: #1d4ed8;
-      --accent-soft: #eff6ff;
-      --success: #059669;
-      --success-soft: #ecfdf5;
-      --warning: #d97706;
-      --warning-soft: #fffbeb;
-      --danger: #dc2626;
-      --danger-soft: #fef2f2;
-      --radius-sm: 6px;
-      --radius-md: 10px;
-      --radius-lg: 14px;
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
-      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.05);
-      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
-      --font-mono: "SF Mono", SFMono-Regular, ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --bg-base: #f2f4f8;
+      --bg-grad-1: rgba(0, 122, 255, 0.09);
+      --bg-grad-2: rgba(88, 86, 214, 0.08);
+      --bg-grad-3: rgba(52, 199, 89, 0.05);
+
+      --surface: rgba(255, 255, 255, 0.78);
+      --surface-solid: #ffffff;
+      --surface-subtle: rgba(246, 248, 252, 0.72);
+      --surface-elevated: rgba(255, 255, 255, 0.92);
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.14);
+      --glass-edge: rgba(255, 255, 255, 0.7);
+
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --accent: #007aff;
+      --accent-hover: #0066d6;
+      --accent-soft: rgba(0, 122, 255, 0.10);
+      --indigo: #5856d6;
+      --indigo-hover: #4947c4;
+      --indigo-soft: rgba(88, 86, 214, 0.11);
+      --success: #248a3d;
+      --success-soft: rgba(52, 199, 89, 0.13);
+      --warning: #b25000;
+      --warning-soft: rgba(255, 149, 0, 0.14);
+      --danger: #d70015;
+      --danger-soft: rgba(255, 59, 48, 0.11);
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-xl: 22px;
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 1px rgba(15, 23, 42, 0.02);
+      --shadow-md: 0 8px 28px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 18px 48px rgba(15, 23, 42, 0.09);
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC", "Segoe UI", Roboto, sans-serif;
+      --font-mono: "SF Mono", SFMono-Regular, ui-monospace, Menlo, Monaco, Consolas, monospace;
+      --spring: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #0f1115;
-        --surface: #171a21;
-        --surface-subtle: #1e222b;
-        --border: #2a2f3a;
-        --border-strong: #3b4252;
-        --text: #f3f4f6;
-        --text-secondary: #d1d5db;
-        --text-muted: #9ca3af;
-        --accent: #3b82f6;
-        --accent-hover: #60a5fa;
-        --accent-soft: rgba(59, 130, 246, 0.14);
-        --success: #10b981;
-        --success-soft: rgba(16, 185, 129, 0.14);
-        --warning: #f59e0b;
-        --warning-soft: rgba(245, 158, 11, 0.14);
-        --danger: #ef4444;
-        --danger-soft: rgba(239, 68, 68, 0.14);
+        --bg-base: #0b0d12;
+        --bg-grad-1: rgba(10, 132, 255, 0.14);
+        --bg-grad-2: rgba(94, 92, 230, 0.14);
+        --bg-grad-3: rgba(48, 209, 88, 0.06);
+
+        --surface: rgba(24, 27, 36, 0.76);
+        --surface-solid: #181b24;
+        --surface-subtle: rgba(31, 35, 46, 0.68);
+        --surface-elevated: rgba(36, 41, 54, 0.9);
+        --border: rgba(255, 255, 255, 0.09);
+        --border-strong: rgba(255, 255, 255, 0.16);
+        --glass-edge: rgba(255, 255, 255, 0.12);
+
+        --text: #f5f7fa;
+        --text-secondary: #cbd5e1;
+        --text-muted: #94a3b8;
+
+        --accent: #0a84ff;
+        --accent-hover: #409cff;
+        --accent-soft: rgba(10, 132, 255, 0.18);
+        --indigo: #7d7aff;
+        --indigo-hover: #9997ff;
+        --indigo-soft: rgba(125, 122, 255, 0.18);
+        --success: #30d158;
+        --success-soft: rgba(48, 209, 88, 0.16);
+        --warning: #ff9f0a;
+        --warning-soft: rgba(255, 159, 10, 0.16);
+        --danger: #ff453a;
+        --danger-soft: rgba(255, 69, 58, 0.16);
+
+        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+        --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.35);
+        --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.5);
       }
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: var(--font-sans);
-      background: var(--bg);
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(ellipse 70% 50% at 10% -10%, var(--bg-grad-1), transparent 60%),
+        radial-gradient(ellipse 60% 45% at 92% 0%, var(--bg-grad-2), transparent 58%),
+        radial-gradient(ellipse 50% 40% at 50% 100%, var(--bg-grad-3), transparent 60%);
+      background-attachment: fixed;
       color: var(--text);
       line-height: 1.5;
       min-height: 100vh;
-      padding: 28px 20px 60px;
+      padding: 24px 20px 64px;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
     .container {
-      max-width: 1040px;
+      max-width: 1080px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
       gap: 20px;
     }
 
-    /* Header */
+    /* Sticky Translucent Header */
     header {
+      position: sticky;
+      top: 12px;
+      z-index: 40;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px;
+      padding: 12px 18px;
+      border-radius: var(--radius-xl);
+      background: var(--surface);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 var(--glass-edge), var(--shadow-md);
     }
 
     .brand {
@@ -94,29 +140,79 @@
     }
 
     .logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: var(--accent);
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--indigo) 100%);
       color: #fff;
       display: grid;
       place-items: center;
       font-family: var(--font-mono);
       font-weight: 700;
-      font-size: 16px;
+      font-size: 15px;
       letter-spacing: -1px;
-      box-shadow: var(--shadow-sm);
+      box-shadow: 0 4px 12px rgba(0, 122, 255, 0.28);
+      flex-shrink: 0;
     }
 
     .brand h1 {
-      font-size: 19px;
-      font-weight: 650;
-      letter-spacing: -0.02em;
+      font-size: 18px;
+      font-weight: 680;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
     }
 
     .brand p {
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    /* Primary App Navigation Tabs */
+    .nav-tabs {
+      display: inline-flex;
+      background: var(--surface-subtle);
+      padding: 4px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      gap: 4px;
+    }
+
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 550;
+      padding: 7px 15px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background 180ms var(--spring), color 180ms var(--spring), transform 100ms ease-out, box-shadow 180ms var(--spring);
+    }
+
+    .nav-tab:active { transform: scale(0.97); }
+
+    .nav-tab.active[data-tab="path"] {
+      background: var(--surface-solid);
+      color: var(--accent);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-tab.active[data-tab="doc"] {
+      background: var(--surface-solid);
+      color: var(--indigo);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .badge-local {
@@ -126,9 +222,10 @@
       font-size: 12px;
       color: var(--success);
       background: var(--success-soft);
-      padding: 5px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
-      font-weight: 500;
+      font-weight: 550;
+      letter-spacing: 0.01em;
     }
 
     .badge-local::before {
@@ -139,12 +236,52 @@
       background: currentColor;
     }
 
-    /* Card */
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+    }
+
+    .lang-switch button {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 160ms var(--spring);
+    }
+
+    .lang-switch button:active { transform: scale(0.95); }
+
+    .lang-switch button.active {
+      background: var(--surface-solid);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Views */
+    .view { display: none; flex-direction: column; gap: 20px; }
+    .view.active { display: flex; animation: viewEnter 240ms var(--spring); }
+
+    @keyframes viewEnter {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Glass Card */
     .card {
       background: var(--surface);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-sm);
+      box-shadow: inset 0 1px 0 var(--glass-edge), var(--shadow-md);
       overflow: hidden;
     }
 
@@ -155,33 +292,40 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
-      padding: 14px 18px;
+      padding: 13px 18px;
       border-bottom: 1px solid var(--border);
       background: var(--surface-subtle);
     }
 
     .segmented {
       display: inline-flex;
-      background: var(--bg);
+      background: rgba(15, 23, 42, 0.05);
       padding: 3px;
-      border-radius: var(--radius-md);
+      border-radius: 10px;
       border: 1px solid var(--border);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .segmented { background: rgba(0, 0, 0, 0.25); }
     }
 
     .segmented button {
       border: none;
       background: transparent;
       color: var(--text-secondary);
+      font-family: inherit;
       font-size: 13px;
       font-weight: 500;
       padding: 6px 12px;
       border-radius: 7px;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 160ms var(--spring);
     }
 
+    .segmented button:active { transform: scale(0.97); }
+
     .segmented button.active {
-      background: var(--surface);
+      background: var(--surface-solid);
       color: var(--text);
       box-shadow: var(--shadow-sm);
     }
@@ -204,49 +348,125 @@
     }
 
     .toggle-label input[type="checkbox"] {
-      accent-color: var(--accent);
       width: 15px;
       height: 15px;
+      accent-color: var(--accent);
       cursor: pointer;
     }
 
     .select-inline {
-      font-family: var(--font-sans);
-      font-size: 12.5px;
+      font-family: var(--font-mono);
+      font-size: 12px;
       padding: 4px 8px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-strong);
-      background: var(--surface);
+      background: var(--surface-solid);
       color: var(--text);
       cursor: pointer;
     }
 
-    /* Main Split */
+    /* Buttons — instant pointer-down feedback */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 550;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-solid);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 100ms ease-out, background 150ms ease, border-color 150ms ease, opacity 150ms ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) { background: var(--surface-subtle); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(0, 122, 255, 0.24);
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+
+    .btn-indigo {
+      background: linear-gradient(135deg, var(--indigo) 0%, var(--accent) 100%);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 2px 10px rgba(88, 86, 214, 0.28);
+    }
+    .btn-indigo:hover:not(:disabled) { filter: brightness(1.06); }
+
+    .btn-indigo-soft {
+      background: var(--indigo-soft);
+      border-color: transparent;
+      color: var(--indigo);
+    }
+    .btn-indigo-soft:hover:not(:disabled) { filter: brightness(0.96); }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--text-secondary);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-subtle);
+      color: var(--text);
+    }
+
+    .btn-success {
+      background: var(--success-soft);
+      border-color: transparent;
+      color: var(--success);
+    }
+
+    .btn-warning {
+      background: var(--warning-soft);
+      border-color: transparent;
+      color: var(--warning);
+    }
+
+    .btn-danger-text {
+      background: transparent;
+      border-color: transparent;
+      color: var(--danger);
+      padding: 4px 8px;
+      font-size: 12.5px;
+    }
+    .btn-danger-text:hover:not(:disabled) { background: var(--danger-soft); }
+
+    /* Converter Grid */
     .converter-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
+      min-height: 290px;
     }
 
-    @media (max-width: 768px) {
-      .converter-grid {
-        grid-template-columns: 1fr;
-      }
+    @media (max-width: 760px) {
+      .converter-grid { grid-template-columns: 1fr; }
     }
 
     .pane {
       display: flex;
       flex-direction: column;
-      min-height: 280px;
+      min-width: 0;
     }
 
-    .pane:first-child {
-      border-right: 1px solid var(--border);
+    .pane + .pane {
+      border-left: 1px solid var(--border);
     }
 
-    @media (max-width: 768px) {
-      .pane:first-child {
-        border-right: none;
-        border-bottom: 1px solid var(--border);
+    @media (max-width: 760px) {
+      .pane + .pane {
+        border-left: none;
+        border-top: 1px solid var(--border);
       }
     }
 
@@ -254,9 +474,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       padding: 12px 16px;
       border-bottom: 1px solid var(--border);
-      gap: 8px;
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .pane-header { background: rgba(255, 255, 255, 0.02); }
     }
 
     .pane-title {
@@ -265,203 +490,125 @@
       gap: 8px;
       font-size: 13px;
       font-weight: 600;
-      color: var(--text-secondary);
-    }
-
-    .detect-pill {
-      font-size: 11.5px;
-      font-weight: 500;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
+      color: var(--text);
     }
 
     .pane-actions {
       display: flex;
       align-items: center;
       gap: 6px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-family: var(--font-sans);
-      font-size: 12.5px;
-      font-weight: 500;
-      padding: 5px 10px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--text);
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .btn:hover {
-      background: var(--surface-subtle);
-      border-color: var(--text-muted);
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-
-    .btn-primary:hover {
-      background: var(--accent-hover);
-      border-color: var(--accent-hover);
-    }
-
-    .btn-success {
-      background: var(--success);
-      border-color: var(--success);
-      color: #fff;
-    }
-
-    .btn-ghost {
-      border-color: transparent;
-      background: transparent;
-      color: var(--text-muted);
-    }
-
-    .btn-ghost:hover {
-      background: var(--bg);
-      color: var(--text);
-      border-color: transparent;
-    }
-
-    .btn-danger-text {
-      color: var(--danger);
-      border-color: transparent;
-      background: transparent;
-    }
-
-    .btn-danger-text:hover {
-      background: var(--danger-soft);
-      border-color: transparent;
+      flex-wrap: wrap;
     }
 
     textarea#inputPath {
       flex: 1;
       width: 100%;
+      min-height: 240px;
       border: none;
       outline: none;
-      resize: none;
+      resize: vertical;
       padding: 16px;
       font-family: var(--font-mono);
-      font-size: 13.5px;
+      font-size: 13px;
       line-height: 1.65;
       background: transparent;
       color: var(--text);
     }
 
-    textarea#inputPath::placeholder {
-      color: var(--text-muted);
-      font-family: var(--font-sans);
+    textarea#inputPath::placeholder { color: var(--text-muted); }
+
+    .detect-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
     }
 
     .output-area {
       flex: 1;
-      padding: 12px 16px;
+      padding: 12px 14px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
       overflow-y: auto;
-      max-height: 360px;
+      max-height: 440px;
     }
 
     .output-empty {
-      flex: 1;
-      display: grid;
-      place-items: center;
-      color: var(--text-muted);
-      font-size: 13.5px;
+      margin: auto;
       text-align: center;
-      padding: 24px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      padding: 36px 20px;
     }
 
     .result-row {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 10px;
-      padding: 10px 12px;
+      gap: 12px;
+      padding: 12px 14px;
       border-radius: var(--radius-md);
-      background: var(--surface-subtle);
+      background: var(--surface-solid);
       border: 1px solid var(--border);
-      transition: border-color 0.15s ease;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 150ms ease, transform 150ms var(--spring);
     }
 
-    .result-row:hover {
-      border-color: var(--border-strong);
-    }
+    .result-row:hover { border-color: var(--border-strong); }
 
     .result-content {
       flex: 1;
       min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
 
     .result-path {
       font-family: var(--font-mono);
-      font-size: 13.5px;
+      font-size: 13px;
       word-break: break-all;
       color: var(--text);
       user-select: all;
     }
 
     .result-meta {
-      margin-top: 4px;
       display: flex;
       align-items: center;
       flex-wrap: wrap;
       gap: 6px;
-      font-size: 11.5px;
-      color: var(--text-muted);
     }
 
     .tag {
-      padding: 1px 6px;
-      border-radius: 4px;
       font-size: 11px;
-      font-weight: 500;
+      font-weight: 550;
+      padding: 2px 7px;
+      border-radius: 6px;
     }
 
-    .tag-map {
-      background: var(--success-soft);
-      color: var(--success);
-    }
+    .tag-dir { background: var(--accent-soft); color: var(--accent); }
+    .tag-map { background: var(--success-soft); color: var(--success); }
+    .tag-fallback { background: var(--warning-soft); color: var(--warning); }
 
-    .tag-fallback {
-      background: var(--warning-soft);
-      color: var(--warning);
-    }
-
-    .tag-dir {
-      background: var(--bg);
-      color: var(--text-secondary);
-      border: 1px solid var(--border);
-    }
-
-    /* Section Headers (Mappings & History) */
+    /* Sections */
     .section-header {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px;
-      padding: 14px 18px;
+      gap: 12px;
+      padding: 16px 18px;
       border-bottom: 1px solid var(--border);
+      background: var(--surface-subtle);
     }
 
     .section-header h2 {
-      font-size: 14.5px;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      font-size: 15px;
+      font-weight: 650;
+      letter-spacing: -0.015em;
     }
 
     .section-header p {
@@ -470,141 +617,236 @@
       margin-top: 2px;
     }
 
-    .section-body {
-      padding: 16px 18px;
-    }
+    .section-body { padding: 16px 18px; }
 
-    /* Mapping Form & Table */
     .mapping-form {
       display: grid;
-      grid-template-columns: 1fr 1fr 0.7fr auto;
-      gap: 8px;
+      grid-template-columns: 1.2fr 1.2fr 0.9fr auto;
+      gap: 10px;
       margin-bottom: 14px;
     }
 
-    @media (max-width: 720px) {
-      .mapping-form {
-        grid-template-columns: 1fr;
-      }
+    @media (max-width: 760px) {
+      .mapping-form { grid-template-columns: 1fr; }
     }
 
     .input-text {
       width: 100%;
-      padding: 8px 10px;
+      padding: 8px 12px;
       font-family: var(--font-mono);
       font-size: 13px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-strong);
-      background: var(--surface);
+      background: var(--surface-solid);
       color: var(--text);
       outline: none;
+      transition: border-color 150ms ease, box-shadow 150ms ease;
     }
 
-    .input-text.sans {
-      font-family: var(--font-sans);
-    }
+    .input-text.sans { font-family: var(--font-sans); }
 
     .input-text:focus {
       border-color: var(--accent);
       box-shadow: 0 0 0 3px var(--accent-soft);
     }
 
-    .mapping-list {
+    .mapping-list, .history-list {
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
 
     .mapping-item {
-      display: grid;
-      grid-template-columns: auto 1fr auto 1fr auto auto;
+      display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 10px;
-      padding: 9px 12px;
+      padding: 10px 12px;
       border-radius: var(--radius-md);
-      background: var(--surface-subtle);
+      background: var(--surface-solid);
       border: 1px solid var(--border);
       font-size: 13px;
     }
 
-    .mapping-item.disabled {
-      opacity: 0.55;
-    }
-
-    @media (max-width: 720px) {
-      .mapping-item {
-        grid-template-columns: auto 1fr auto;
-        gap: 6px;
-      }
-      .mapping-arrow {
-        display: none;
-      }
-    }
+    .mapping-item.disabled { opacity: 0.55; }
 
     .mono-chip {
       font-family: var(--font-mono);
-      font-size: 12.5px;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      font-size: 12px;
       padding: 3px 8px;
-      border-radius: 5px;
+      border-radius: 6px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
       word-break: break-all;
     }
 
-    .mapping-arrow {
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .mapping-note {
-      font-size: 12px;
-      color: var(--text-muted);
-      white-space: nowrap;
-    }
-
-    /* History */
-    .history-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+    .mapping-arrow { color: var(--text-muted); font-weight: 600; }
+    .mapping-note { flex: 1; font-size: 12.5px; color: var(--text-muted); min-width: 80px; }
 
     .history-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 8px 12px;
-      border-radius: var(--radius-sm);
-      background: var(--surface-subtle);
+      padding: 9px 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface-solid);
       border: 1px solid var(--border);
       font-size: 12.5px;
     }
 
-    .history-paths {
-      flex: 1;
-      min-width: 0;
+    .history-paths { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .history-src { font-family: var(--font-mono); color: var(--text-muted); font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .history-dst { font-family: var(--font-mono); color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Doc -> Markdown Workspace */
+    .doc-input-body {
+      padding: 18px;
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 14px;
     }
 
-    .history-src {
-      font-family: var(--font-mono);
+    .dropzone {
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 28px 20px;
+      text-align: center;
+      background: linear-gradient(180deg, var(--indigo-soft) 0%, transparent 100%);
+      cursor: pointer;
+      transition: border-color 180ms var(--spring), background 180ms var(--spring), transform 120ms ease-out;
+    }
+
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--indigo);
+      background: var(--indigo-soft);
+    }
+
+    .dropzone:active { transform: scale(0.992); }
+
+    .dropzone-icon {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 10px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--indigo) 0%, var(--accent) 100%);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      box-shadow: 0 6px 16px rgba(88, 86, 214, 0.25);
+    }
+
+    .dropzone h3 {
+      font-size: 15px;
+      font-weight: 620;
+      letter-spacing: -0.015em;
+    }
+
+    .dropzone p {
+      font-size: 12.5px;
       color: var(--text-muted);
-      font-size: 11.5px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      margin-top: 4px;
     }
 
-    .history-dst {
-      font-family: var(--font-mono);
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    .doc-path-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
     }
+
+    .doc-path-row .input-text { flex: 1; min-width: 240px; }
+
+    .ocr-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: var(--warning-soft);
+      color: var(--warning);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .ocr-banner.show { display: flex; }
+
+    .md-output-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .md-pre {
+      margin: 0;
+      padding: 18px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 520px;
+      overflow-y: auto;
+      color: var(--text);
+    }
+
+    .md-rendered {
+      padding: 20px 22px;
+      max-height: 520px;
+      overflow-y: auto;
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--text);
+    }
+
+    .md-rendered h1, .md-rendered h2, .md-rendered h3 {
+      margin: 1em 0 0.45em;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    .md-rendered h1:first-child, .md-rendered h2:first-child { margin-top: 0; }
+    .md-rendered p { margin: 0.6em 0; }
+    .md-rendered ul, .md-rendered ol { padding-left: 1.4em; margin: 0.5em 0; }
+    .md-rendered code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      padding: 2px 5px;
+      border-radius: 5px;
+      background: var(--surface-subtle);
+    }
+    .md-rendered pre {
+      background: var(--surface-subtle);
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      overflow-x: auto;
+      margin: 0.8em 0;
+    }
+    .md-rendered table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.8em 0;
+      font-size: 13px;
+    }
+    .md-rendered th, .md-rendered td {
+      border: 1px solid var(--border-strong);
+      padding: 7px 10px;
+      text-align: left;
+    }
+    .md-rendered th { background: var(--surface-subtle); font-weight: 600; }
+
+    .spinner {
+      width: 14px;
+      height: 14px;
+      border: 2px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 50%;
+      display: inline-block;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
 
     /* Toast */
     .toast {
@@ -612,29 +854,32 @@
       bottom: 24px;
       left: 50%;
       transform: translateX(-50%) translateY(16px);
-      background: #111827;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(12px);
       color: #fff;
-      padding: 9px 16px;
+      padding: 9px 18px;
       border-radius: 999px;
       font-size: 13px;
-      font-weight: 500;
-      box-shadow: var(--shadow-md);
+      font-weight: 550;
+      box-shadow: var(--shadow-lg);
       opacity: 0;
       pointer-events: none;
-      transition: all 0.2s ease;
+      transition: all 220ms var(--spring);
       z-index: 100;
     }
 
     @media (prefers-color-scheme: dark) {
-      .toast {
-        background: #f3f4f6;
-        color: #111827;
-      }
+      .toast { background: rgba(245, 247, 250, 0.94); color: #0f172a; }
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+      header, .card { background: var(--surface-solid); backdrop-filter: none; -webkit-backdrop-filter: none; }
     }
   </style>
 </head>
@@ -644,122 +889,185 @@
       <div class="brand">
         <div class="logo">\⇄/</div>
         <div>
-          <h1>PathSwitch</h1>
-          <p>Windows ↔ Mac 本地与共享路径一键互转</p>
+          <h1>Path Switch</h1>
+          <p data-i18n="subtitle">Windows ↔ Mac 路径互转 · 文档一键转 Markdown</p>
         </div>
       </div>
-      <span id="modeBadge" class="badge-local">Local-First · 纯本地离线运行</span>
+
+      <nav class="nav-tabs" role="tablist">
+        <button type="button" class="nav-tab active" data-tab="path" role="tab">
+          <span>⇄</span><span data-i18n="tabPath">路径互转</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="doc" role="tab">
+          <span>✦</span><span data-i18n="tabDoc">文档转 MD</span>
+        </button>
+      </nav>
+
+      <div class="header-right">
+        <span id="modeBadge" class="badge-local" data-i18n="badgeOffline">纯本地运行</span>
+        <div class="lang-switch" aria-label="Language">
+          <button type="button" data-lang="zh" class="active">中</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+      </div>
     </header>
 
-    <!-- Main Converter Card -->
-    <section class="card">
-      <div class="toolbar">
-        <div class="segmented" role="tablist" aria-label="转换方向">
-          <button type="button" class="active" data-mode="auto">自动识别</button>
-          <button type="button" data-mode="toMac">转为 Mac (/)</button>
-          <button type="button" data-mode="toWin">转为 Windows (\)</button>
-        </div>
-
-        <div class="options-group">
-          <label class="toggle-label" title="当 Windows UNC 路径（\\server\share）未命中自定义映射时，转成 Mac 的默认格式">
-            <span>UNC 转 Mac：</span>
-            <select id="uncMode" class="select-inline">
-              <option value="smb">smb://server/share</option>
-              <option value="volumes">/Volumes/share</option>
-            </select>
-          </label>
-
-          <label class="toggle-label" title="自动去除首尾双引号、还原 Mac 终端空格转义(\ )、解码 %20 与 file://">
-            <input type="checkbox" id="optClean" checked />
-            <span>清理引号/转义</span>
-          </label>
-
-          <label class="toggle-label" title="在输出结果首尾加上双引号，方便粘贴到含空格的终端命令">
-            <input type="checkbox" id="optQuote" />
-            <span>输出加引号</span>
-          </label>
-        </div>
-      </div>
-
-      <div class="converter-grid">
-        <!-- Input Pane -->
-        <div class="pane">
-          <div class="pane-header">
-            <div class="pane-title">
-              <span>输入路径</span>
-              <span id="lineCount" style="font-weight: 400; color: var(--text-muted);"></span>
-            </div>
-            <div class="pane-actions">
-              <button type="button" class="btn btn-ghost" id="btnSample">填入示例</button>
-              <button type="button" class="btn" id="btnPaste">粘贴</button>
-              <button type="button" class="btn btn-ghost" id="btnClear">清空</button>
-            </div>
+    <!-- VIEW 1: PATH CONVERTER -->
+    <div id="viewPath" class="view active">
+      <section class="card">
+        <div class="toolbar">
+          <div class="segmented" role="tablist">
+            <button type="button" class="active" data-mode="auto" data-i18n="modeAuto">自动识别</button>
+            <button type="button" data-mode="toMac" data-i18n="modeToMac">转为 Mac (/)</button>
+            <button type="button" data-mode="toWin" data-i18n="modeToWin">转为 Windows (\)</button>
           </div>
-          <textarea
-            id="inputPath"
-            spellcheck="false"
-            placeholder="粘贴 Windows 或 Mac 路径（支持多行批量转换）&#10;&#10;例如：&#10;&quot;\\192.168.1.10\Design\2026 方案\首页.fig&quot;&#10;Z:\Marketing\Brand\logo.png&#10;/Volumes/Share/Docs/brief.pdf&#10;smb://192.168.1.10/Design/report.docx"
-          ></textarea>
-        </div>
 
-        <!-- Output Pane -->
-        <div class="pane">
-          <div class="pane-header">
-            <div class="pane-title">
-              <span>转换结果</span>
-              <span id="detectBadge" class="detect-pill" style="display: none;"></span>
-            </div>
-            <div class="pane-actions">
-              <button type="button" class="btn btn-primary" id="btnCopyAll" disabled>一键复制全部</button>
-            </div>
-          </div>
-          <div id="outputArea" class="output-area">
-            <div class="output-empty">在左侧输入或粘贴路径，右侧将实时生成可复制的目标格式</div>
+          <div class="options-group">
+            <label class="toggle-label">
+              <span data-i18n="uncLabel">UNC 转 Mac：</span>
+              <select id="uncMode" class="select-inline">
+                <option value="smb">smb://server/share</option>
+                <option value="volumes">/Volumes/share</option>
+              </select>
+            </label>
+
+            <label class="toggle-label">
+              <input type="checkbox" id="optClean" checked />
+              <span data-i18n="optClean">清理引号/转义</span>
+            </label>
+
+            <label class="toggle-label">
+              <input type="checkbox" id="optQuote" />
+              <span data-i18n="optQuote">输出加引号</span>
+            </label>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- Custom Prefix Mapping Card -->
-    <section class="card">
-      <div class="section-header">
-        <div>
-          <h2>自定义路径前缀映射表</h2>
-          <p>按最长前缀优先匹配，适合公司 NAS、映射盘符（如 Z:\ ↔ /Volumes/Share）或云盘同步目录。保存在本地浏览器。</p>
-        </div>
-        <div class="pane-actions">
-          <button type="button" class="btn btn-ghost" id="btnExport">导出 JSON</button>
-          <button type="button" class="btn btn-ghost" id="btnImport">导入 JSON</button>
-          <input type="file" id="importFile" accept=".json" style="display: none;" />
-        </div>
-      </div>
-      <div class="section-body">
-        <form id="mappingForm" class="mapping-form">
-          <input type="text" id="mapWin" class="input-text" placeholder="Windows 前缀，如 Z:\ 或 \\192.168.1.10\Share" required />
-          <input type="text" id="mapMac" class="input-text" placeholder="Mac 前缀，如 /Volumes/Share" required />
-          <input type="text" id="mapNote" class="input-text sans" placeholder="备注（可选，如 设计部NAS）" />
-          <button type="submit" class="btn btn-primary">添加规则</button>
-        </form>
-        <div id="mappingList" class="mapping-list"></div>
-      </div>
-    </section>
+        <div class="converter-grid">
+          <div class="pane">
+            <div class="pane-header">
+              <div class="pane-title">
+                <span data-i18n="inputTitle">输入路径</span>
+                <span id="lineCount" style="font-weight: 400; color: var(--text-muted);"></span>
+              </div>
+              <div class="pane-actions">
+                <button type="button" class="btn btn-ghost" id="btnSample" data-i18n="btnSample">示例</button>
+                <button type="button" class="btn" id="btnPaste" data-i18n="btnPaste">粘贴</button>
+                <button type="button" class="btn btn-ghost" id="btnClear" data-i18n="btnClear">清空</button>
+              </div>
+            </div>
+            <textarea id="inputPath" spellcheck="false"></textarea>
+          </div>
 
-    <!-- History Card -->
-    <section class="card">
-      <div class="section-header">
-        <div>
-          <h2>最近复制记录</h2>
-          <p>点击复制时自动记录最近 10 条，仅存于本地。</p>
+          <div class="pane">
+            <div class="pane-header">
+              <div class="pane-title">
+                <span data-i18n="outputTitle">转换结果</span>
+                <span id="detectBadge" class="detect-pill" style="display: none;"></span>
+              </div>
+              <div class="pane-actions">
+                <button type="button" class="btn btn-primary" id="btnCopyAll" disabled data-i18n="btnCopyAll">一键复制全部</button>
+              </div>
+            </div>
+            <div id="outputArea" class="output-area"></div>
+          </div>
         </div>
-        <button type="button" class="btn btn-ghost" id="btnClearHistory">清空记录</button>
-      </div>
-      <div class="section-body">
-        <div id="historyList" class="history-list"></div>
-      </div>
-    </section>
+      </section>
+
+      <section class="card">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="mapTitle">自定义路径前缀映射表</h2>
+            <p data-i18n="mapDesc">按最长前缀优先匹配，适合公司 NAS、映射盘符（如 Z:\ ↔ /Volumes/Share）或云盘同步目录。</p>
+          </div>
+          <div class="pane-actions">
+            <button type="button" class="btn btn-ghost" id="btnExport" data-i18n="btnExport">导出 JSON</button>
+            <button type="button" class="btn btn-ghost" id="btnImport" data-i18n="btnImport">导入 JSON</button>
+            <input type="file" id="importFile" accept=".json" style="display: none;" />
+          </div>
+        </div>
+        <div class="section-body">
+          <form id="mappingForm" class="mapping-form">
+            <input type="text" id="mapWin" class="input-text" required />
+            <input type="text" id="mapMac" class="input-text" required />
+            <input type="text" id="mapNote" class="input-text sans" />
+            <button type="submit" class="btn btn-primary" data-i18n="btnAddRule">添加规则</button>
+          </form>
+          <div id="mappingList" class="mapping-list"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="histTitle">最近复制记录</h2>
+            <p data-i18n="histDesc">点击复制时自动记录最近 10 条，仅存于本地。</p>
+          </div>
+          <button type="button" class="btn btn-ghost" id="btnClearHistory" data-i18n="btnClearHist">清空记录</button>
+        </div>
+        <div class="section-body">
+          <div id="historyList" class="history-list"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- VIEW 2: DOC TO MARKDOWN -->
+    <div id="viewDoc" class="view">
+      <section class="card">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="docTitle">文档转 Markdown (anydoc)</h2>
+            <p data-i18n="docDesc">支持 PDF、Word (.docx/.doc)、PPT (.pptx)、Excel (.xlsx)、CSV、EPUB、RTF 等格式，本地直接转换。</p>
+          </div>
+          <label class="toggle-label" style="font-size: 13px; color: var(--text-secondary);">
+            <input type="checkbox" id="optOcr" />
+            <span data-i18n="optOcr">扫描件 OCR (Hosted)</span>
+          </label>
+        </div>
+
+        <div class="doc-input-body">
+          <div id="dropzone" class="dropzone" tabindex="0">
+            <div class="dropzone-icon">✦</div>
+            <h3 data-i18n="dropTitle">拖拽文档到这里，或点击选择文件</h3>
+            <p data-i18n="dropSub">支持 .pdf · .docx · .pptx · .xlsx · .csv · .epub · .rtf</p>
+            <input type="file" id="docFileInput" accept=".doc,.docx,.docm,.odt,.rtf,.epub,.pdf,.ppt,.pps,.pot,.pptx,.pptm,.ppsx,.ppsm,.odp,.xls,.xlsx,.xlsm,.xlsb,.ods,.csv" style="display: none;" />
+          </div>
+
+          <div class="doc-path-row">
+            <input type="text" id="docPathInput" class="input-text" />
+            <button type="button" class="btn btn-indigo" id="btnConvertPath" data-i18n="btnConvert">转换为 Markdown</button>
+          </div>
+
+          <div id="ocrBanner" class="ocr-banner">
+            <span id="ocrBannerText"></span>
+            <button type="button" class="btn btn-warning" id="btnRetryOcr" data-i18n="btnRetryOcr">启用 Hosted OCR 重试</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card md-output-wrap" id="mdResultCard" style="display: none;">
+        <div class="toolbar">
+          <div class="pane-title">
+            <span id="mdFileName">output.md</span>
+            <span id="mdStats" class="detect-pill" style="background: var(--indigo-soft); color: var(--indigo);"></span>
+          </div>
+          <div class="pane-actions">
+            <div class="segmented" id="mdViewSwitch">
+              <button type="button" class="active" data-mdview="source" data-i18n="mdSource">源码</button>
+              <button type="button" data-mdview="preview" data-i18n="mdPreview">预览</button>
+            </div>
+            <button type="button" class="btn btn-primary" id="btnCopyMd" data-i18n="btnCopyMd">复制全文</button>
+            <button type="button" class="btn btn-indigo-soft" id="btnSaveMd" style="display: none;" data-i18n="btnSaveMd">保存到原目录 .md</button>
+            <button type="button" class="btn" id="btnDownloadMd" data-i18n="btnDownloadMd">下载 .md</button>
+          </div>
+        </div>
+        <pre id="mdSourceView" class="md-pre"></pre>
+        <div id="mdPreviewView" class="md-rendered" style="display: none;"></div>
+      </section>
+    </div>
   </div>
 
-  <div id="toast" class="toast">已复制</div>
+  <div id="toast" class="toast"></div>
 
   <script>
     (function () {
@@ -769,67 +1077,182 @@
         HISTORY: "pathswitch_history_v1"
       };
 
+      const DOC_EXTS = new Set([
+        ".doc", ".docx", ".docm", ".odt", ".rtf", ".epub", ".pdf",
+        ".ppt", ".pps", ".pot", ".pptx", ".pptm", ".ppsx", ".ppsm", ".odp",
+        ".xls", ".xlsx", ".xlsm", ".xlsb", ".ods", ".csv"
+      ]);
+
+      const I18N = {
+        zh: {
+          subtitle: "Windows ↔ Mac 路径互转 · 文档一键转 Markdown",
+          tabPath: "路径互转",
+          tabDoc: "文档转 MD",
+          badgeOffline: "纯本地运行",
+          badgeApp: "桌面 App · 本地打开 + 文档转换",
+          modeAuto: "自动识别",
+          modeToMac: "转为 Mac (/)",
+          modeToWin: "转为 Windows (\\)",
+          uncLabel: "UNC 转 Mac：",
+          optClean: "清理引号/转义",
+          optQuote: "输出加引号",
+          inputTitle: "输入路径",
+          outputTitle: "转换结果",
+          btnSample: "示例",
+          btnPaste: "粘贴",
+          btnClear: "清空",
+          btnCopyAll: "一键复制全部",
+          btnCopy: "复制",
+          btnCopied: "已复制",
+          btnOpen: "打开",
+          btnToMd: "转 MD",
+          inputPlaceholder: "粘贴 Windows 或 Mac 路径（支持多行批量转换）\n\n例如：\n\"\\\\192.168.1.10\\Design\\2026 方案\\首页.fig\"\nZ:\\Marketing\\Brand\\brief.pdf\n/Volumes/Share/Docs/report.docx",
+          outputEmpty: "在左侧输入或粘贴路径，右侧将实时生成可复制的目标格式",
+          mixedDir: "混合方向",
+          autoSmb: "自动识别本机 SMB",
+          hitMap: "命中映射",
+          mapTitle: "自定义路径前缀映射表",
+          mapDesc: "按最长前缀优先匹配，适合公司 NAS、映射盘符（如 Z:\\ ↔ /Volumes/Share）或云盘同步目录。",
+          btnExport: "导出 JSON",
+          btnImport: "导入 JSON",
+          mapWinPh: "Windows 前缀，如 Z:\\ 或 \\\\192.168.1.10\\Share",
+          mapMacPh: "Mac 前缀，如 /Volumes/Share",
+          mapNotePh: "备注（可选，如 设计部NAS）",
+          btnAddRule: "添加规则",
+          btnDelete: "删除",
+          noMappings: "暂无自定义映射规则，可在上方添加。",
+          histTitle: "最近复制记录",
+          histDesc: "点击复制时自动记录最近 10 条，仅存于本地。",
+          btnClearHist: "清空记录",
+          noHistory: "暂无复制记录。",
+          docTitle: "文档转 Markdown (anydoc)",
+          docDesc: "支持 PDF、Word (.docx/.doc)、PPT (.pptx)、Excel (.xlsx)、CSV、EPUB、RTF 等格式，本地直接转换。",
+          optOcr: "扫描件 OCR (Hosted)",
+          dropTitle: "拖拽文档到这里，或点击选择文件",
+          dropSub: "支持 .pdf · .docx · .pptx · .xlsx · .csv · .epub · .rtf",
+          docPathPh: "或粘贴本地 / 共享盘文件路径，例如 /Users/renata/Documents/brief.pdf",
+          btnConvert: "转换为 Markdown",
+          converting: "转换中...",
+          btnRetryOcr: "启用 Hosted OCR 重试",
+          mdSource: "源码",
+          mdPreview: "预览",
+          btnCopyMd: "复制全文",
+          btnSaveMd: "保存到原目录 .md",
+          btnDownloadMd: "下载 .md",
+          toastCopied: "已复制到剪贴板",
+          toastPasted: "已从剪贴板粘贴",
+          toastPasteErr: "浏览器限制自动读取，请直接 Cmd/Ctrl+V 粘贴",
+          toastRuleAdded: "已添加映射规则",
+          toastHistCleared: "已清空复制记录",
+          toastExported: "已导出映射配置",
+          toastImportErr: "导入失败：JSON 格式不正确",
+          toastNeedApp: "请通过桌面 PathSwitch.app 打开以使用文档转换",
+          toastConvertDone: "转换完成",
+          charsUnit: "字符",
+          linesUnit: "条"
+        },
+        en: {
+          subtitle: "Windows ↔ Mac Path Converter · Docs to Markdown",
+          tabPath: "Path Switch",
+          tabDoc: "Doc → MD",
+          badgeOffline: "Local-First",
+          badgeApp: "Desktop App · Open & Doc Convert",
+          modeAuto: "Auto Detect",
+          modeToMac: "To Mac (/)",
+          modeToWin: "To Windows (\\)",
+          uncLabel: "UNC to Mac:",
+          optClean: "Clean quotes/escapes",
+          optQuote: "Wrap in quotes",
+          inputTitle: "Input Paths",
+          outputTitle: "Converted Output",
+          btnSample: "Sample",
+          btnPaste: "Paste",
+          btnClear: "Clear",
+          btnCopyAll: "Copy All",
+          btnCopy: "Copy",
+          btnCopied: "Copied",
+          btnOpen: "Open",
+          btnToMd: "To MD",
+          inputPlaceholder: "Paste Windows or Mac paths (multi-line supported)\n\nExamples:\n\"\\\\192.168.1.10\\Design\\2026 Plan\\home.fig\"\nZ:\\Marketing\\Brand\\brief.pdf\n/Volumes/Share/Docs/report.docx",
+          outputEmpty: "Enter or paste paths on the left to convert in real time",
+          mixedDir: "Mixed",
+          autoSmb: "Auto SMB Mount",
+          hitMap: "Matched",
+          mapTitle: "Custom Prefix Mappings",
+          mapDesc: "Longest-prefix match for NAS, mapped drives (e.g. Z:\\ ↔ /Volumes/Share), or synced folders.",
+          btnExport: "Export JSON",
+          btnImport: "Import JSON",
+          mapWinPh: "Windows prefix, e.g. Z:\\ or \\\\192.168.1.10\\Share",
+          mapMacPh: "Mac prefix, e.g. /Volumes/Share",
+          mapNotePh: "Note (optional, e.g. Design NAS)",
+          btnAddRule: "Add Rule",
+          btnDelete: "Delete",
+          noMappings: "No custom rules yet. Add one above.",
+          histTitle: "Recent Copies",
+          histDesc: "Automatically saves the last 10 copied results locally.",
+          btnClearHist: "Clear History",
+          noHistory: "No history yet.",
+          docTitle: "Documents to Markdown (anydoc)",
+          docDesc: "Convert PDF, Word (.docx/.doc), PowerPoint (.pptx), Excel (.xlsx), CSV, EPUB, RTF locally.",
+          optOcr: "Scanned OCR (Hosted)",
+          dropTitle: "Drop a document here, or click to choose",
+          dropSub: "Supports .pdf · .docx · .pptx · .xlsx · .csv · .epub · .rtf",
+          docPathPh: "Or paste a local / SMB file path, e.g. /Users/renata/Documents/brief.pdf",
+          btnConvert: "Convert to Markdown",
+          converting: "Converting...",
+          btnRetryOcr: "Retry with Hosted OCR",
+          mdSource: "Source",
+          mdPreview: "Preview",
+          btnCopyMd: "Copy Markdown",
+          btnSaveMd: "Save .md Beside File",
+          btnDownloadMd: "Download .md",
+          toastCopied: "Copied to clipboard",
+          toastPasted: "Pasted from clipboard",
+          toastPasteErr: "Clipboard blocked. Use Cmd/Ctrl+V instead.",
+          toastRuleAdded: "Mapping rule added",
+          toastHistCleared: "History cleared",
+          toastExported: "Mappings exported",
+          toastImportErr: "Import failed: invalid JSON",
+          toastNeedApp: "Open via desktop PathSwitch.app to convert documents",
+          toastConvertDone: "Conversion complete",
+          charsUnit: "chars",
+          linesUnit: "items"
+        }
+      };
+
       const DEFAULT_MAPPINGS = [
         { id: "ex-1", win: "Z:\\", mac: "/Volumes/Share", note: "示例：映射盘符", enabled: false },
         { id: "ex-2", win: "\\\\192.168.1.10\\Design", mac: "/Volumes/Design", note: "示例：共享目录", enabled: false }
       ];
 
-      // State
       let state = {
-        mode: "auto", // auto | toMac | toWin
-        uncMode: "smb", // smb | volumes
+        lang: "zh",
+        activeTab: "path",
+        mode: "auto",
+        uncMode: "smb",
         cleanInput: true,
         quoteOutput: false,
         mappings: [],
+        autoMounts: [],
         history: [],
         results: [],
         canOpenLocal: false,
-        hostOS: "mac"
+        hasAnydoc: false,
+        hostOS: "mac",
+        doc: {
+          markdown: "",
+          fileName: "",
+          sourcePath: "",
+          lastFilePayload: null,
+          mdView: "source",
+          busy: false
+        }
       };
 
+      const t = (key) => (I18N[state.lang] && I18N[state.lang][key]) || I18N.zh[key] || key;
+
+      // DOM refs
       const elModeBadge = document.getElementById("modeBadge");
-
-      async function checkLocalServer() {
-        if (location.protocol !== "http:" && location.protocol !== "https:") return;
-        try {
-          const res = await fetch("/api/health", { cache: "no-store" });
-          if (res.ok) {
-            const data = await res.json();
-            state.canOpenLocal = true;
-            state.hostOS = data.os || "mac";
-            if (elModeBadge) {
-              elModeBadge.textContent = "桌面 App 模式 · 支持直接打开本地路径";
-            }
-            updateConversion();
-          }
-        } catch (_) {}
-      }
-
-      async function openLocalPath(pathToOpen) {
-        if (!pathToOpen) return;
-        // Strip outer quotes if quoteOutput is enabled
-        let clean = pathToOpen.trim();
-        if ((clean.startsWith('"') && clean.endsWith('"')) || (clean.startsWith("'") && clean.endsWith("'"))) {
-          clean = clean.slice(1, -1);
-        }
-        try {
-          const res = await fetch("/api/open", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ path: clean })
-          });
-          const data = await res.json();
-          if (res.ok && data.ok) {
-            showToast(data.message || "已在本地打开");
-          } else {
-            showToast(data.error || "打开失败，请检查路径是否存在");
-          }
-        } catch (e) {
-          showToast("无法连接本地服务，请通过桌面 PathSwitch.app 打开");
-        }
-      }
-
-      // DOM Elements
       const elInput = document.getElementById("inputPath");
       const elOutput = document.getElementById("outputArea");
       const elDetectBadge = document.getElementById("detectBadge");
@@ -853,36 +1276,133 @@
       const elImportFile = document.getElementById("importFile");
       const elToast = document.getElementById("toast");
 
+      // Doc refs
+      const elDropzone = document.getElementById("dropzone");
+      const elDocFileInput = document.getElementById("docFileInput");
+      const elDocPathInput = document.getElementById("docPathInput");
+      const elBtnConvertPath = document.getElementById("btnConvertPath");
+      const elOptOcr = document.getElementById("optOcr");
+      const elOcrBanner = document.getElementById("ocrBanner");
+      const elOcrBannerText = document.getElementById("ocrBannerText");
+      const elBtnRetryOcr = document.getElementById("btnRetryOcr");
+      const elMdResultCard = document.getElementById("mdResultCard");
+      const elMdFileName = document.getElementById("mdFileName");
+      const elMdStats = document.getElementById("mdStats");
+      const elMdSourceView = document.getElementById("mdSourceView");
+      const elMdPreviewView = document.getElementById("mdPreviewView");
+      const elBtnCopyMd = document.getElementById("btnCopyMd");
+      const elBtnSaveMd = document.getElementById("btnSaveMd");
+      const elBtnDownloadMd = document.getElementById("btnDownloadMd");
+
       let toastTimer = null;
       function showToast(msg) {
         elToast.textContent = msg;
         elToast.classList.add("show");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => elToast.classList.remove("show"), 1800);
+        toastTimer = setTimeout(() => elToast.classList.remove("show"), 2000);
+      }
+
+      function applyI18n() {
+        document.documentElement.lang = state.lang === "en" ? "en" : "zh-CN";
+        document.querySelectorAll("[data-i18n]").forEach(el => {
+          const key = el.getAttribute("data-i18n");
+          if (key) el.textContent = t(key);
+        });
+        elInput.placeholder = t("inputPlaceholder");
+        elMapWin.placeholder = t("mapWinPh");
+        elMapMac.placeholder = t("mapMacPh");
+        elMapNote.placeholder = t("mapNotePh");
+        elDocPathInput.placeholder = t("docPathPh");
+        elModeBadge.textContent = state.canOpenLocal ? t("badgeApp") : t("badgeOffline");
+
+        document.querySelectorAll(".lang-switch button").forEach(btn => {
+          btn.classList.toggle("active", btn.dataset.lang === state.lang);
+        });
+        renderMappings();
+        renderHistory();
+        updateConversion();
+        if (state.doc.markdown) {
+          elMdStats.textContent = `${state.doc.markdown.length.toLocaleString()} ${t("charsUnit")}`;
+        }
+      }
+
+      function switchTab(tab) {
+        state.activeTab = tab;
+        document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+        document.getElementById("viewPath").classList.toggle("active", tab === "path");
+        document.getElementById("viewDoc").classList.toggle("active", tab === "doc");
+      }
+
+      function isSupportedDocPath(p) {
+        if (!p) return false;
+        let s = p.trim();
+        if ((s.startsWith('"') && s.endsWith('"')) || (s.startsWith("'") && s.endsWith("'"))) s = s.slice(1, -1);
+        const dot = s.lastIndexOf(".");
+        if (dot === -1) return false;
+        return DOC_EXTS.has(s.slice(dot).toLowerCase());
+      }
+
+      async function checkLocalServer() {
+        if (location.protocol !== "http:" && location.protocol !== "https:") return;
+        try {
+          const res = await fetch("/api/health", { cache: "no-store" });
+          if (res.ok) {
+            const data = await res.json();
+            state.canOpenLocal = true;
+            state.hasAnydoc = !!data.anydoc;
+            state.hostOS = data.os || "mac";
+            elModeBadge.textContent = t("badgeApp");
+            try {
+              const mRes = await fetch("/api/mounts", { cache: "no-store" });
+              if (mRes.ok) {
+                const mData = await mRes.json();
+                if (Array.isArray(mData.mounts)) state.autoMounts = mData.mounts;
+              }
+            } catch (_) {}
+            updateConversion();
+          }
+        } catch (_) {}
+      }
+
+      async function openLocalPath(pathToOpen) {
+        if (!pathToOpen) return;
+        let clean = pathToOpen.trim();
+        if ((clean.startsWith('"') && clean.endsWith('"')) || (clean.startsWith("'") && clean.endsWith("'"))) {
+          clean = clean.slice(1, -1);
+        }
+        try {
+          const res = await fetch("/api/open", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ path: clean })
+          });
+          const data = await res.json();
+          showToast(res.ok && data.ok ? (data.message || "Opened") : (data.error || "Failed"));
+        } catch (e) {
+          showToast(t("toastNeedApp"));
+        }
       }
 
       // Persistence
       function loadState() {
         try {
-          const savedSettings = JSON.parse(localStorage.getItem(STORAGE_KEYS.SETTINGS) || "null");
-          if (savedSettings) {
-            state.mode = savedSettings.mode || "auto";
-            state.uncMode = savedSettings.uncMode || "smb";
-            state.cleanInput = savedSettings.cleanInput !== false;
-            state.quoteOutput = !!savedSettings.quoteOutput;
+          const s = JSON.parse(localStorage.getItem(STORAGE_KEYS.SETTINGS) || "null");
+          if (s) {
+            state.lang = s.lang || "zh";
+            state.mode = s.mode || "auto";
+            state.uncMode = s.uncMode || "smb";
+            state.cleanInput = s.cleanInput !== false;
+            state.quoteOutput = !!s.quoteOutput;
           }
-          const savedMappings = JSON.parse(localStorage.getItem(STORAGE_KEYS.MAPPINGS) || "null");
-          state.mappings = Array.isArray(savedMappings) ? savedMappings : DEFAULT_MAPPINGS;
-
-          const savedHistory = JSON.parse(localStorage.getItem(STORAGE_KEYS.HISTORY) || "null");
-          state.history = Array.isArray(savedHistory) ? savedHistory : [];
-        } catch (e) {
+          const m = JSON.parse(localStorage.getItem(STORAGE_KEYS.MAPPINGS) || "null");
+          state.mappings = Array.isArray(m) ? m : DEFAULT_MAPPINGS;
+          const h = JSON.parse(localStorage.getItem(STORAGE_KEYS.HISTORY) || "null");
+          state.history = Array.isArray(h) ? h : [];
+        } catch (_) {
           state.mappings = DEFAULT_MAPPINGS;
           state.history = [];
         }
-
-        // Sync UI controls
-        document.querySelectorAll(".segmented button").forEach(btn => {
+        document.querySelectorAll("#viewPath .segmented button").forEach(btn => {
           btn.classList.toggle("active", btn.dataset.mode === state.mode);
         });
         elUncMode.value = state.uncMode;
@@ -892,6 +1412,7 @@
 
       function saveSettings() {
         localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify({
+          lang: state.lang,
           mode: state.mode,
           uncMode: state.uncMode,
           cleanInput: state.cleanInput,
@@ -899,13 +1420,8 @@
         }));
       }
 
-      function saveMappings() {
-        localStorage.setItem(STORAGE_KEYS.MAPPINGS, JSON.stringify(state.mappings));
-      }
-
-      function saveHistory() {
-        localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(state.history.slice(0, 10)));
-      }
+      function saveMappings() { localStorage.setItem(STORAGE_KEYS.MAPPINGS, JSON.stringify(state.mappings)); }
+      function saveHistory() { localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(state.history.slice(0, 10))); }
 
       function addHistory(src, dst) {
         if (!dst) return;
@@ -916,52 +1432,30 @@
         renderHistory();
       }
 
-      // Path Cleaning & Detection
+      // Path conversion core
       function cleanRawPath(raw) {
         let s = raw.trim();
         if (!state.cleanInput) return s;
-
-        // Strip matching outer quotes
-        if ((s.startsWith('"') && s.endsWith('"')) || (s.startsWith("'") && s.endsWith("'"))) {
-          s = s.slice(1, -1).trim();
-        }
-
-        // Handle file:// URLs
+        if ((s.startsWith('"') && s.endsWith('"')) || (s.startsWith("'") && s.endsWith("'"))) s = s.slice(1, -1).trim();
         if (/^file:\/\//i.test(s)) {
           s = s.replace(/^file:\/\//i, "");
-          // Windows file:///C:/... -> C:/...
-          if (/^\/[a-zA-Z]:/.test(s)) {
-            s = s.slice(1);
-          }
+          if (/^\/[a-zA-Z]:/.test(s)) s = s.slice(1);
           try { s = decodeURIComponent(s); } catch (_) {}
         }
-
-        // Decode URI encoding for smb:// or %20
         if (/^(smb|afp):\/\//i.test(s) || /%[0-9A-Fa-f]{2}/.test(s)) {
           try { s = decodeURIComponent(s); } catch (_) {}
         }
-
-        // Unescape macOS/Unix shell escaped characters (e.g. "\ ", "\(", "\)", "\&")
-        // Only if it looks like a Unix/Mac path (starts with / or ~ or contains / and no Windows drive/UNC)
         const looksUnix = s.startsWith("/") || s.startsWith("~/") || (s.includes("/") && !/^[a-zA-Z]:/.test(s) && !s.startsWith("\\\\"));
-        if (looksUnix) {
-          s = s.replace(/\\([ ()&'"[\]!$,;])/g, "$1");
-        }
-
+        if (looksUnix) s = s.replace(/\\([ ()&'"[\]!$,;])/g, "$1");
         return s;
       }
 
       function detectSourceOS(path) {
-        if (/^\\\\/.test(path)) return "win";
-        if (/^[a-zA-Z]:([\\/]|$)/.test(path)) return "win";
-        if (/^(smb|afp):\/\//i.test(path)) return "mac";
-        if (path.startsWith("/") || path.startsWith("~/")) return "mac";
-
-        const backslashes = (path.match(/\\/g) || []).length;
-        const slashes = (path.match(/\//g) || []).length;
-        if (backslashes > slashes) return "win";
-        if (slashes > backslashes) return "mac";
-        return "win"; // fallback
+        if (/^\\\\/.test(path) || /^[a-zA-Z]:([\\/]|$)/.test(path)) return "win";
+        if (/^(smb|afp):\/\//i.test(path) || path.startsWith("/") || path.startsWith("~/")) return "mac";
+        const bs = (path.match(/\\/g) || []).length;
+        const fs = (path.match(/\//g) || []).length;
+        return fs > bs ? "mac" : "win";
       }
 
       function stripTrailingSlash(p) {
@@ -972,39 +1466,31 @@
       function normalizeForMatch(p, isWin) {
         let s = p.trim();
         s = isWin ? s.replace(/\//g, "\\") : s.replace(/\\/g, "/");
-        if (s.length > 1 && !/^[a-zA-Z]:\\$/.test(s)) {
-          s = s.replace(/[\\/]+$/, "");
-        }
+        if (s.length > 1 && !/^[a-zA-Z]:\\$/.test(s)) s = s.replace(/[\\/]+$/, "");
         return isWin ? s.toLowerCase() : s;
       }
 
       function convertSinglePath(rawLine) {
         const cleaned = cleanRawPath(rawLine);
         if (!cleaned) return null;
-
         const detected = detectSourceOS(cleaned);
         let target = state.mode === "auto" ? (detected === "win" ? "mac" : "win") : (state.mode === "toMac" ? "mac" : "win");
 
-        const activeMappings = state.mappings.filter(m => m.enabled && m.win.trim() && m.mac.trim());
+        const manualMappings = state.mappings.filter(m => m.enabled && m.win.trim() && m.mac.trim());
+        const activeMappings = [...manualMappings, ...state.autoMounts];
         let output = "";
         let matchedRule = null;
         let fallbackNote = "";
 
         if (target === "mac") {
-          // Windows -> Mac
           const normInput = cleaned.replace(/\//g, "\\");
           const lowerInput = normInput.toLowerCase();
-
-          // Sort by Windows prefix length descending
           const sorted = [...activeMappings].sort((a, b) => b.win.length - a.win.length);
           for (const rule of sorted) {
             const winPrefixNorm = normalizeForMatch(rule.win, true);
             const isDriveRoot = /^[a-zA-Z]:\\$/.test(winPrefixNorm);
             const matchExact = lowerInput === winPrefixNorm || (isDriveRoot && lowerInput === winPrefixNorm.slice(0, 2));
-            const matchPrefix = isDriveRoot
-              ? lowerInput.startsWith(winPrefixNorm)
-              : lowerInput.startsWith(winPrefixNorm + "\\");
-
+            const matchPrefix = isDriveRoot ? lowerInput.startsWith(winPrefixNorm) : lowerInput.startsWith(winPrefixNorm + "\\");
             if (matchExact || matchPrefix) {
               matchedRule = rule;
               const rest = matchExact ? "" : normInput.slice(winPrefixNorm.length).replace(/^\\+/, "");
@@ -1013,18 +1499,12 @@
               break;
             }
           }
-
           if (!matchedRule) {
             if (/^\\\\/.test(normInput)) {
-              // UNC path: \\server\share\rest
               const parts = normInput.replace(/^\\\\+/, "").split("\\").filter(Boolean);
               if (parts.length >= 2) {
                 const [server, share, ...rest] = parts;
-                if (state.uncMode === "volumes") {
-                  output = "/Volumes/" + [share, ...rest].join("/");
-                } else {
-                  output = "smb://" + [server, share, ...rest].join("/");
-                }
+                output = state.uncMode === "volumes" ? "/Volumes/" + [share, ...rest].join("/") : "smb://" + [server, share, ...rest].join("/");
               } else if (parts.length === 1) {
                 output = state.uncMode === "volumes" ? "/Volumes/" + parts[0] : "smb://" + parts[0];
               }
@@ -1035,26 +1515,19 @@
                 output = "/" + rest;
               } else {
                 output = `/Volumes/${drive}` + (rest ? "/" + rest : "");
-                fallbackNote = `未配置 ${drive}:\\ 映射，已回退为 /Volumes/${drive}`;
+                fallbackNote = state.lang === "en" ? `Fallback to /Volumes/${drive}` : `未配置 ${drive}:\\ 映射，已回退为 /Volumes/${drive}`;
               }
             } else {
-              // Already Mac or relative
               output = cleaned.replace(/\\/g, "/");
             }
           }
         } else {
-          // Mac -> Windows
           const normInput = cleaned.replace(/\\/g, "/");
-
-          // Sort by Mac prefix length descending
           const sorted = [...activeMappings].sort((a, b) => b.mac.length - a.mac.length);
           for (const rule of sorted) {
             const macPrefixNorm = normalizeForMatch(rule.mac, false);
             const matchExact = normInput === macPrefixNorm;
-            const matchPrefix = macPrefixNorm === "/"
-              ? normInput.startsWith("/")
-              : normInput.startsWith(macPrefixNorm + "/");
-
+            const matchPrefix = macPrefixNorm === "/" ? normInput.startsWith("/") : normInput.startsWith(macPrefixNorm + "/");
             if (matchExact || matchPrefix) {
               matchedRule = rule;
               const rest = matchExact ? "" : normInput.slice(macPrefixNorm.length).replace(/^\/+/, "");
@@ -1064,22 +1537,17 @@
               break;
             }
           }
-
           if (!matchedRule) {
             if (/^(smb|afp):\/\//i.test(normInput)) {
-              const stripped = normInput.replace(/^(smb|afp):\/\//i, "").replace(/\/+/g, "\\");
-              output = "\\\\" + stripped.replace(/^\\+/, "");
+              output = "\\\\" + normInput.replace(/^(smb|afp):\/\//i, "").replace(/\/+/g, "\\").replace(/^\\+/, "");
             } else if (/^\/Volumes\/([a-zA-Z])(\/|$)/.test(normInput)) {
-              // /Volumes/D/foo -> D:\foo
               const drive = normInput.match(/^\/Volumes\/([a-zA-Z])/)[1].toUpperCase();
               const rest = normInput.replace(/^\/Volumes\/[a-zA-Z]\/?/, "").replace(/\//g, "\\");
               output = `${drive}:\\${rest}`;
             } else if (/^\/Volumes\/([^/]+)(\/.*)?$/.test(normInput)) {
               const m = normInput.match(/^\/Volumes\/([^/]+)(\/.*)?$/);
-              const share = m[1];
-              const rest = (m[2] || "").replace(/\//g, "\\");
-              output = `\\\\${share}${rest}`;
-              fallbackNote = "未配置该 /Volumes 映射，已转为 UNC 共享路径";
+              output = `\\\\${m[1]}${(m[2] || "").replace(/\//g, "\\")}`;
+              fallbackNote = state.lang === "en" ? "Fallback to UNC share" : "未配置该 /Volumes 映射，已转为 UNC 共享路径";
             } else if (/^\/Users(\/|$)/.test(normInput)) {
               output = "C:" + normInput.replace(/\//g, "\\");
             } else {
@@ -1088,46 +1556,41 @@
           }
         }
 
-        if (state.quoteOutput && output) {
-          output = `"${output}"`;
-        }
+        const rawTarget = output;
+        if (state.quoteOutput && output) output = `"${output}"`;
 
         return {
           src: rawLine.trim(),
           dst: output,
-          macPath: target === "mac" ? output : cleaned,
-          winPath: target === "win" ? output : cleaned,
+          macPath: target === "mac" ? rawTarget : cleaned,
+          winPath: target === "win" ? rawTarget : cleaned,
           direction: target === "mac" ? "Win → Mac" : "Mac → Win",
           matchedRule,
           fallbackNote
         };
       }
 
-      // Render Conversion Output
       function updateConversion() {
-        const raw = elInput.value;
-        const lines = raw.split(/\r?\n/).filter(l => l.trim() !== "");
-
-        elLineCount.textContent = lines.length > 0 ? `(${lines.length} 条)` : "";
+        const lines = elInput.value.split(/\r?\n/).filter(l => l.trim() !== "");
+        elLineCount.textContent = lines.length > 0 ? `(${lines.length} ${t("linesUnit")})` : "";
 
         if (lines.length === 0) {
           state.results = [];
           elDetectBadge.style.display = "none";
           elBtnCopyAll.disabled = true;
-          elOutput.innerHTML = `<div class="output-empty">在左侧输入或粘贴路径，右侧将实时生成可复制的目标格式</div>`;
+          elOutput.innerHTML = `<div class="output-empty">${t("outputEmpty")}</div>`;
           return;
         }
 
         state.results = lines.map(convertSinglePath).filter(Boolean);
         elBtnCopyAll.disabled = state.results.length === 0;
 
-        // Update direction badge
         const dirs = new Set(state.results.map(r => r.direction));
         elDetectBadge.style.display = "inline-block";
-        elDetectBadge.textContent = dirs.size === 1 ? [...dirs][0] : "混合方向";
+        elDetectBadge.textContent = dirs.size === 1 ? [...dirs][0] : t("mixedDir");
 
         elOutput.innerHTML = "";
-        state.results.forEach((res, idx) => {
+        state.results.forEach(res => {
           const row = document.createElement("div");
           row.className = "result-row";
 
@@ -1149,7 +1612,9 @@
           if (res.matchedRule) {
             const mapTag = document.createElement("span");
             mapTag.className = "tag tag-map";
-            mapTag.textContent = `命中映射${res.matchedRule.note ? "：" + res.matchedRule.note : ""}`;
+            mapTag.textContent = res.matchedRule.auto
+              ? t("autoSmb")
+              : `${t("hitMap")}${res.matchedRule.note ? ": " + res.matchedRule.note : ""}`;
             meta.appendChild(mapTag);
           } else if (res.fallbackNote) {
             const fbTag = document.createElement("span");
@@ -1158,57 +1623,63 @@
             meta.appendChild(fbTag);
           }
 
-          content.appendChild(pathEl);
-          content.appendChild(meta);
-
-          const copyBtn = document.createElement("button");
-          copyBtn.type = "button";
-          copyBtn.className = "btn";
-          copyBtn.textContent = "复制";
-          copyBtn.addEventListener("click", () => {
-            copyText(res.dst);
-            addHistory(res.src, res.dst);
-            copyBtn.textContent = "已复制";
-            copyBtn.classList.add("btn-success");
-            setTimeout(() => {
-              copyBtn.textContent = "复制";
-              copyBtn.classList.remove("btn-success");
-            }, 1200);
-          });
+          content.append(pathEl, meta);
 
           const actionsWrap = document.createElement("div");
-          actionsWrap.style.display = "flex";
-          actionsWrap.style.gap = "6px";
-          actionsWrap.style.flexShrink = "0";
+          actionsWrap.style.cssText = "display:flex;gap:6px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end;";
+
+          const localTarget = state.hostOS === "win" ? res.winPath : res.macPath;
+
+          if (state.canOpenLocal && isSupportedDocPath(localTarget)) {
+            const mdBtn = document.createElement("button");
+            mdBtn.type = "button";
+            mdBtn.className = "btn btn-indigo-soft";
+            mdBtn.textContent = "✦ " + t("btnToMd");
+            mdBtn.addEventListener("click", () => {
+              switchTab("doc");
+              elDocPathInput.value = localTarget;
+              convertDocument({ path: localTarget, ocr: elOptOcr.checked });
+            });
+            actionsWrap.appendChild(mdBtn);
+          }
 
           if (state.canOpenLocal) {
             const openBtn = document.createElement("button");
             openBtn.type = "button";
             openBtn.className = "btn btn-primary";
-            openBtn.textContent = "打开";
-            openBtn.title = "在本地访达/默认应用中直接打开此路径";
-            openBtn.addEventListener("click", () => {
-              const targetPath = state.hostOS === "win" ? res.winPath : res.macPath;
-              openLocalPath(targetPath);
-            });
+            openBtn.textContent = t("btnOpen");
+            openBtn.addEventListener("click", () => openLocalPath(localTarget));
             actionsWrap.appendChild(openBtn);
           }
 
+          const copyBtn = document.createElement("button");
+          copyBtn.type = "button";
+          copyBtn.className = "btn";
+          copyBtn.textContent = t("btnCopy");
+          copyBtn.addEventListener("click", () => {
+            copyText(res.dst);
+            addHistory(res.src, res.dst);
+            copyBtn.textContent = t("btnCopied");
+            copyBtn.classList.add("btn-success");
+            setTimeout(() => {
+              copyBtn.textContent = t("btnCopy");
+              copyBtn.classList.remove("btn-success");
+            }, 1200);
+          });
           actionsWrap.appendChild(copyBtn);
-          row.appendChild(content);
-          row.appendChild(actionsWrap);
+
+          row.append(content, actionsWrap);
           elOutput.appendChild(row);
         });
       }
 
-      // Render Mappings
+      // Render Mappings & History
       function renderMappings() {
         elMappingList.innerHTML = "";
         if (state.mappings.length === 0) {
-          elMappingList.innerHTML = `<div style="font-size: 13px; color: var(--text-muted); padding: 6px 0;">暂无自定义映射规则，可在上方添加。</div>`;
+          elMappingList.innerHTML = `<div style="font-size:13px;color:var(--text-muted);padding:6px 0;">${t("noMappings")}</div>`;
           return;
         }
-
         state.mappings.forEach(rule => {
           const item = document.createElement("div");
           item.className = "mapping-item" + (rule.enabled ? "" : " disabled");
@@ -1216,7 +1687,6 @@
           const chk = document.createElement("input");
           chk.type = "checkbox";
           chk.checked = rule.enabled;
-          chk.title = "启用/停用此规则";
           chk.addEventListener("change", () => {
             rule.enabled = chk.checked;
             saveMappings();
@@ -1243,7 +1713,7 @@
           const delBtn = document.createElement("button");
           delBtn.type = "button";
           delBtn.className = "btn btn-danger-text";
-          delBtn.textContent = "删除";
+          delBtn.textContent = t("btnDelete");
           delBtn.addEventListener("click", () => {
             state.mappings = state.mappings.filter(m => m.id !== rule.id);
             saveMappings();
@@ -1256,124 +1726,210 @@
         });
       }
 
-      // Render History
       function renderHistory() {
         elHistoryList.innerHTML = "";
         if (state.history.length === 0) {
-          elHistoryList.innerHTML = `<div style="font-size: 13px; color: var(--text-muted); padding: 4px 0;">暂无复制记录。</div>`;
+          elHistoryList.innerHTML = `<div style="font-size:13px;color:var(--text-muted);padding:4px 0;">${t("noHistory")}</div>`;
           return;
         }
-
         state.history.forEach(item => {
           const row = document.createElement("div");
           row.className = "history-item";
-
           const paths = document.createElement("div");
           paths.className = "history-paths";
-
           const src = document.createElement("div");
           src.className = "history-src";
           src.textContent = item.src;
-
           const dst = document.createElement("div");
           dst.className = "history-dst";
           dst.textContent = item.dst;
-
           paths.append(src, dst);
-
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "btn";
-          btn.textContent = "复制";
+          btn.textContent = t("btnCopy");
           btn.addEventListener("click", () => copyText(item.dst));
-
           row.append(paths, btn);
           elHistoryList.appendChild(row);
         });
       }
 
-      // Clipboard helper
+      // Lightweight Markdown renderer for preview
+      function renderSimpleMarkdown(md) {
+        const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        const lines = md.split(/\r?\n/);
+        let html = [];
+        let inCode = false;
+        let inList = false;
+
+        for (let i = 0; i < lines.length; i++) {
+          const line = lines[i];
+          if (line.startsWith("```")) {
+            if (inList) { html.push("</ul>"); inList = false; }
+            html.push(inCode ? "</code></pre>" : "<pre><code>");
+            inCode = !inCode;
+            continue;
+          }
+          if (inCode) { html.push(esc(line) + "\n"); continue; }
+
+          const trimmed = line.trim();
+          if (!trimmed) {
+            if (inList) { html.push("</ul>"); inList = false; }
+            continue;
+          }
+          if (/^#{1,3}\s+/.test(trimmed)) {
+            if (inList) { html.push("</ul>"); inList = false; }
+            const lvl = trimmed.match(/^(#+)/)[1].length;
+            html.push(`<h${lvl}>${inlineMd(esc(trimmed.slice(lvl + 1)))}</h${lvl}>`);
+          } else if (/^[-*]\s+/.test(trimmed)) {
+            if (!inList) { html.push("<ul>"); inList = true; }
+            html.push(`<li>${inlineMd(esc(trimmed.slice(2)))}</li>`);
+          } else {
+            if (inList) { html.push("</ul>"); inList = false; }
+            html.push(`<p>${inlineMd(esc(trimmed))}</p>`);
+          }
+        }
+        if (inList) html.push("</ul>");
+        if (inCode) html.push("</code></pre>");
+        return html.join("");
+      }
+
+      function inlineMd(s) {
+        return s
+          .replace(/`([^`]+)`/g, "<code>$1</code>")
+          .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+          .replace(/\*([^*]+)\*/g, "<em>$1</em>");
+      }
+
+      // Document conversion
+      async function convertDocument(payload) {
+        if (!state.canOpenLocal) {
+          showToast(t("toastNeedApp"));
+          return;
+        }
+        if (state.doc.busy) return;
+        state.doc.busy = true;
+        state.doc.lastFilePayload = payload;
+        elOcrBanner.classList.remove("show");
+        elBtnConvertPath.disabled = true;
+        elBtnConvertPath.innerHTML = `<span class="spinner"></span> ${t("converting")}`;
+
+        try {
+          const res = await fetch("/api/convert", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+
+          if (res.ok && data.ok) {
+            state.doc.markdown = data.markdown || "";
+            state.doc.fileName = data.fileName || "document";
+            state.doc.sourcePath = data.sourcePath || "";
+            elMdResultCard.style.display = "flex";
+            elMdFileName.textContent = state.doc.fileName.replace(/\.[^.]+$/, "") + ".md";
+            elMdStats.textContent = `${state.doc.markdown.length.toLocaleString()} ${t("charsUnit")}`;
+            elMdSourceView.textContent = state.doc.markdown;
+            elMdPreviewView.innerHTML = renderSimpleMarkdown(state.doc.markdown);
+            elBtnSaveMd.style.display = state.doc.sourcePath ? "inline-flex" : "none";
+            showToast(t("toastConvertDone"));
+          } else if (data.needsOcr) {
+            elOcrBannerText.textContent = state.lang === "en" ? (data.errorEn || data.error) : data.error;
+            elOcrBanner.classList.add("show");
+          } else {
+            showToast(state.lang === "en" ? (data.errorEn || data.error) : (data.error || "Failed"));
+          }
+        } catch (e) {
+          showToast(t("toastNeedApp"));
+        } finally {
+          state.doc.busy = false;
+          elBtnConvertPath.disabled = false;
+          elBtnConvertPath.textContent = t("btnConvert");
+        }
+      }
+
+      function handleSelectedFile(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const base64 = String(reader.result).split(",")[1] || "";
+          convertDocument({
+            fileName: file.name,
+            fileBase64: base64,
+            ocr: elOptOcr.checked
+          });
+        };
+        reader.readAsDataURL(file);
+      }
+
       async function copyText(text) {
         try {
           await navigator.clipboard.writeText(text);
-          showToast("已复制到剪贴板");
-        } catch (e) {
+          showToast(t("toastCopied"));
+        } catch (_) {
           const ta = document.createElement("textarea");
           ta.value = text;
           document.body.appendChild(ta);
           ta.select();
           document.execCommand("copy");
           document.body.removeChild(ta);
-          showToast("已复制到剪贴板");
+          showToast(t("toastCopied"));
         }
       }
 
-      // Event Listeners
-      document.querySelectorAll(".segmented button").forEach(btn => {
+      // Events: Nav & Language
+      document.querySelectorAll(".nav-tab").forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      document.querySelectorAll(".lang-switch button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.lang = btn.dataset.lang;
+          saveSettings();
+          applyI18n();
+        });
+      });
+
+      // Events: Path Converter
+      document.querySelectorAll("#viewPath .segmented button").forEach(btn => {
         btn.addEventListener("click", () => {
           state.mode = btn.dataset.mode;
-          document.querySelectorAll(".segmented button").forEach(b => b.classList.toggle("active", b === btn));
+          document.querySelectorAll("#viewPath .segmented button").forEach(b => b.classList.toggle("active", b === btn));
           saveSettings();
           updateConversion();
         });
       });
 
-      elUncMode.addEventListener("change", () => {
-        state.uncMode = elUncMode.value;
-        saveSettings();
-        updateConversion();
-      });
-
-      elOptClean.addEventListener("change", () => {
-        state.cleanInput = elOptClean.checked;
-        saveSettings();
-        updateConversion();
-      });
-
-      elOptQuote.addEventListener("change", () => {
-        state.quoteOutput = elOptQuote.checked;
-        saveSettings();
-        updateConversion();
-      });
-
+      elUncMode.addEventListener("change", () => { state.uncMode = elUncMode.value; saveSettings(); updateConversion(); });
+      elOptClean.addEventListener("change", () => { state.cleanInput = elOptClean.checked; saveSettings(); updateConversion(); });
+      elOptQuote.addEventListener("change", () => { state.quoteOutput = elOptQuote.checked; saveSettings(); updateConversion(); });
       elInput.addEventListener("input", updateConversion);
 
       elBtnCopyAll.addEventListener("click", () => {
         if (state.results.length === 0) return;
         const allText = state.results.map(r => r.dst).join("\n");
         copyText(allText);
-        if (state.results.length === 1) {
-          addHistory(state.results[0].src, state.results[0].dst);
-        } else {
-          addHistory(`[批量 ${state.results.length} 条] ${state.results[0].src}...`, allText);
-        }
+        if (state.results.length === 1) addHistory(state.results[0].src, state.results[0].dst);
+        else addHistory(`[${state.results.length}] ${state.results[0].src}...`, allText);
       });
 
       elBtnPaste.addEventListener("click", async () => {
         try {
           const text = await navigator.clipboard.readText();
-          if (text) {
-            elInput.value = text;
-            updateConversion();
-            showToast("已从剪贴板粘贴");
-          }
-        } catch (e) {
+          if (text) { elInput.value = text; updateConversion(); showToast(t("toastPasted")); }
+        } catch (_) {
           elInput.focus();
-          showToast("浏览器限制自动读取，请直接 Cmd/Ctrl+V 粘贴");
+          showToast(t("toastPasteErr"));
         }
       });
 
-      elBtnClear.addEventListener("click", () => {
-        elInput.value = "";
-        updateConversion();
-        elInput.focus();
-      });
+      elBtnClear.addEventListener("click", () => { elInput.value = ""; updateConversion(); elInput.focus(); });
 
       elBtnSample.addEventListener("click", () => {
         elInput.value = [
           '"\\\\192.168.1.10\\Design\\2026 方案\\首页.fig"',
           "C:\\Users\\renata\\Documents\\report.pdf",
-          "smb://192.168.1.10/Design/Brand%20Guidelines/logo.svg",
+          "smb://192.168.1.10/Design/Brand%20Guidelines/brief.docx",
           "/Users/renata/Desktop/My\\ Folder/notes.md"
         ].join("\n");
         updateConversion();
@@ -1385,40 +1941,28 @@
         const mac = elMapMac.value.trim();
         const note = elMapNote.value.trim();
         if (!win || !mac) return;
-
-        state.mappings.unshift({
-          id: "m-" + Date.now(),
-          win,
-          mac,
-          note,
-          enabled: true
-        });
+        state.mappings.unshift({ id: "m-" + Date.now(), win, mac, note, enabled: true });
         saveMappings();
         renderMappings();
         updateConversion();
-
-        elMapWin.value = "";
-        elMapMac.value = "";
-        elMapNote.value = "";
-        showToast("已添加映射规则");
+        elMapWin.value = ""; elMapMac.value = ""; elMapNote.value = "";
+        showToast(t("toastRuleAdded"));
       });
 
       elBtnClearHistory.addEventListener("click", () => {
         state.history = [];
         saveHistory();
         renderHistory();
-        showToast("已清空复制记录");
+        showToast(t("toastHistCleared"));
       });
 
       elBtnExport.addEventListener("click", () => {
         const blob = new Blob([JSON.stringify(state.mappings, null, 2)], { type: "application/json" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
-        a.href = url;
-        a.download = "pathswitch-mappings.json";
-        a.click();
+        a.href = url; a.download = "pathswitch-mappings.json"; a.click();
         URL.revokeObjectURL(url);
-        showToast("已导出映射配置");
+        showToast(t("toastExported"));
       });
 
       elBtnImport.addEventListener("click", () => elImportFile.click());
@@ -1429,7 +1973,7 @@
         reader.onload = () => {
           try {
             const parsed = JSON.parse(reader.result);
-            if (!Array.isArray(parsed)) throw new Error("Invalid format");
+            if (!Array.isArray(parsed)) throw new Error();
             state.mappings = parsed.filter(m => m && m.win && m.mac).map((m, i) => ({
               id: m.id || "imp-" + Date.now() + "-" + i,
               win: String(m.win),
@@ -1440,20 +1984,93 @@
             saveMappings();
             renderMappings();
             updateConversion();
-            showToast(`已导入 ${state.mappings.length} 条映射规则`);
-          } catch (err) {
-            showToast("导入失败：JSON 格式不正确");
+            showToast(`OK (${state.mappings.length})`);
+          } catch (_) {
+            showToast(t("toastImportErr"));
           }
         };
         reader.readAsText(file);
         elImportFile.value = "";
       });
 
+      // Events: Doc -> Markdown
+      elDropzone.addEventListener("click", () => elDocFileInput.click());
+      elDocFileInput.addEventListener("change", e => {
+        if (e.target.files[0]) handleSelectedFile(e.target.files[0]);
+        elDocFileInput.value = "";
+      });
+
+      elDropzone.addEventListener("dragover", e => { e.preventDefault(); elDropzone.classList.add("dragover"); });
+      elDropzone.addEventListener("dragleave", () => elDropzone.classList.remove("dragover"));
+      elDropzone.addEventListener("drop", e => {
+        e.preventDefault();
+        elDropzone.classList.remove("dragover");
+        if (e.dataTransfer.files[0]) handleSelectedFile(e.dataTransfer.files[0]);
+      });
+
+      elBtnConvertPath.addEventListener("click", () => {
+        const p = elDocPathInput.value.trim();
+        if (!p) { elDocPathInput.focus(); return; }
+        convertDocument({ path: p, ocr: elOptOcr.checked });
+      });
+
+      elDocPathInput.addEventListener("keydown", e => {
+        if (e.key === "Enter") elBtnConvertPath.click();
+      });
+
+      elBtnRetryOcr.addEventListener("click", () => {
+        if (!state.doc.lastFilePayload) return;
+        elOptOcr.checked = true;
+        convertDocument({ ...state.doc.lastFilePayload, ocr: true });
+      });
+
+      document.querySelectorAll("#mdViewSwitch button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const v = btn.dataset.mdview;
+          state.doc.mdView = v;
+          document.querySelectorAll("#mdViewSwitch button").forEach(b => b.classList.toggle("active", b === btn));
+          elMdSourceView.style.display = v === "source" ? "block" : "none";
+          elMdPreviewView.style.display = v === "preview" ? "block" : "none";
+        });
+      });
+
+      elBtnCopyMd.addEventListener("click", () => {
+        if (state.doc.markdown) copyText(state.doc.markdown);
+      });
+
+      elBtnSaveMd.addEventListener("click", async () => {
+        if (!state.doc.sourcePath || !state.doc.markdown) return;
+        try {
+          const res = await fetch("/api/save-md", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ sourcePath: state.doc.sourcePath, markdown: state.doc.markdown })
+          });
+          const data = await res.json();
+          if (res.ok && data.ok) {
+            showToast(state.lang === "en" ? data.messageEn : data.message);
+          } else {
+            showToast(state.lang === "en" ? (data.errorEn || data.error) : data.error);
+          }
+        } catch (_) {
+          showToast(t("toastNeedApp"));
+        }
+      });
+
+      elBtnDownloadMd.addEventListener("click", () => {
+        if (!state.doc.markdown) return;
+        const blob = new Blob([state.doc.markdown], { type: "text/markdown;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = (state.doc.fileName || "document").replace(/\.[^.]+$/, "") + ".md";
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
       // Init
       loadState();
-      renderMappings();
-      renderHistory();
-      updateConversion();
+      applyI18n();
       checkLocalServer();
     })();
   </script>

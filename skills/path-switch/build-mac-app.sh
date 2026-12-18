@@ -18,13 +18,13 @@ cat << 'EOF' > "$OUT_APP/Contents/Info.plist"
   <key>CFBundleName</key>
   <string>PathSwitch</string>
   <key>CFBundleDisplayName</key>
-  <string>PathSwitch</string>
+  <string>Path Switch</string>
   <key>CFBundleIdentifier</key>
   <string>com.local.pathswitch</string>
   <key>CFBundleVersion</key>
-  <string>1.0</string>
+  <string>2.0</string>
   <key>CFBundleShortVersionString</key>
-  <string>1.0</string>
+  <string>2.0</string>
   <key>CFBundlePackageType</key>
   <string>APPL</string>
   <key>CFBundleExecutable</key>
@@ -41,8 +41,8 @@ DIR="$(cd "$(dirname "$0")/../Resources" && pwd)"
 URL="http://127.0.0.1:18421"
 
 if ! curl -sf "$URL/api/health" >/dev/null 2>&1; then
-  nohup /usr/bin/python3 "$DIR/server.py" >/dev/null 2>&1 &
-  for i in {1..20}; do
+  nohup /usr/bin/python3 "$DIR/server.py" </dev/null >/dev/null 2>&1 &
+  for i in {1..30}; do
     if curl -sf "$URL/api/health" >/dev/null 2>&1; then
       break
     fi
@@ -51,7 +51,7 @@ if ! curl -sf "$URL/api/health" >/dev/null 2>&1; then
 fi
 
 if [ -d "/Applications/Google Chrome.app" ]; then
-  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --app="$URL" >/dev/null 2>&1 &
+  open -na "Google Chrome" --args --app="$URL" --user-data-dir="$HOME/.pathswitch-chrome" >/dev/null 2>&1 || open "$URL"
 else
   open "$URL"
 fi
